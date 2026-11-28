@@ -15,7 +15,7 @@ from . import decisions_log
 from .alpaca_client import AlpacaClient
 from .config import Config
 from .ideas import CANDIDATE_STRATEGIES, StrategyDef
-from .risk_guard import assess_risk, breaches_concentration_limit
+from .risk_guard import assess_risk, max_notional_within_concentration
 from .state import PositionTracker
 
 logger = logging.getLogger(__name__)
@@ -253,12 +253,17 @@ def run() -> None:
             if notional < 1:
                 continue
 
-            if breaches_concentration_limit(symbol, notional, broker, config):
+            # A trade that would exceed MAX_POSITION_CONCENTRATION_PCT is sized
+            # down to fit under it, not discarded -- the cap limits how big one
+            # name gets, it isn't a reason to pass on a good idea entirely.
+            concentration_room = max_notional_within_concentration(symbol, broker, config, equity)
+            if concentration_room < 1:
                 decisions_log.log_decision(
                     symbol=symbol, strategy_name=cand["name"], direction=cand["direction"],
-                    decision="skip", reason="would exceed MAX_POSITION_CONCENTRATION_PCT",
+                    decision="skip", reason="already at MAX_POSITION_CONCENTRATION_PCT for this symbol",
                 )
                 continue
+            notional = min(notional, concentration_room)
 
             if config.dry_run:
                 logger.info(

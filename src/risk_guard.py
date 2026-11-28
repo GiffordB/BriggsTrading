@@ -80,17 +80,17 @@ def assess_risk(broker: AlpacaClient, config: Config) -> RiskStatus:
     )
 
 
-def breaches_concentration_limit(
-    ticker: str, additional_notional: float, broker: AlpacaClient, config: Config
-) -> bool:
-    """True if buying `additional_notional` more of `ticker` would push that single
-    position above MAX_POSITION_CONCENTRATION_PCT of account equity."""
-    account = broker.get_account_summary()
-    equity = account["equity"]
+def max_notional_within_concentration(
+    ticker: str, broker: AlpacaClient, config: Config, equity: float
+) -> float:
+    """How much more of `ticker` can be bought before that single position would
+    exceed MAX_POSITION_CONCENTRATION_PCT of account equity. A good idea is sized
+    down to fit under the cap rather than discarded outright -- the cap limits how
+    big one name gets, it isn't a reason to skip the trade entirely."""
     if equity <= 0:
-        return False
+        return 0.0
     existing = next(
         (p["market_value"] for p in broker.list_positions() if p["symbol"] == ticker), 0.0
     )
-    projected_pct = (existing + additional_notional) / equity
-    return projected_pct > config.max_position_concentration_pct
+    headroom = equity * config.max_position_concentration_pct - existing
+    return max(0.0, headroom)
