@@ -163,6 +163,19 @@ def run() -> None:
     broker = AlpacaClient(config.alpaca_api_key, config.alpaca_secret_key, config.alpaca_paper)
     tracker = PositionTracker()
 
+    # Logged every run so the effective sizing config -- which repo Variables
+    # actually resolved to -- is visible in the Action's own log, not just
+    # assumed from what was typed into GitHub Settings.
+    logger.info(
+        "Effective config: risk_per_trade=%.1f%% concentration_cap=%.1f%% "
+        "portfolio_exposure_cap=%.1f%% max_setups=%d daily_loss_limit=%.1f%% "
+        "max_drawdown=%.1f%% max_leverage=%.1fx kelly_cap=%.1f%%",
+        config.risk_per_trade_pct * 100, config.max_position_concentration_pct * 100,
+        config.max_portfolio_exposure_pct * 100, config.max_setups_per_morning,
+        config.daily_loss_limit_pct * 100, config.max_drawdown_pct * 100,
+        config.max_leverage, config.kelly_fraction_cap * 100,
+    )
+
     try:
         manage_open_positions(broker, tracker)
 
