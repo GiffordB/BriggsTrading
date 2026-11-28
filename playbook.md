@@ -66,10 +66,48 @@ means after the 4pm ET close.
 - `research/shortlist.md` -- today's survivors, scored, with the evidence.
 - `research/strategies/` -- one file per strategy definition (mechanical rules).
 - `research/backtests/` -- one JSON result per backtest run, with gate results.
+- `research/calibration.json` -- predicted vs. realized R per strategy, once
+  enough trades have closed to say anything (`src/calibration.py`). Flag-only:
+  surfaces an "underperforming" strategy for a human to act on; never demotes
+  one automatically.
 - `data/trades.csv` -- every paper trade: entry/exit, size, stop, strategy,
   predicted EV/R, realized R, so predicted vs. realized can be compared later.
 - `data/decisions_log.jsonl` -- audit log of every decision (trade or skip),
   shown on the dashboard.
+
+## Autonomy levels
+What runs on its own vs. what needs a human, named explicitly. The limits
+below are enforced in code/config, not just written down here -- nothing
+in the pipeline can grant itself a higher level than what's listed.
+
+- **Level 0 -- Read.** Fetching market data, computing gates/scores, reading
+  account state. Always automatic. Inherently safe (nothing is written).
+- **Level 1 -- Prepare.** Scout/Ideas/Quant/Skeptic/Rank writing to
+  `research/`, and the weekly idea-generation job proposing new candidate
+  strategies and pushing them into `src/ideas.py`. Automatic, no approval
+  step -- deliberately more autonomous than a strict "draft only" tier,
+  because a new idea still has to survive all 7 Skeptic gates and score 8+
+  before it can ever trade. The gates are the approval step, not a human
+  reading every proposed idea first.
+- **Level 2 -- Reversible config.** Changing a repo Variable (risk
+  thresholds, `DRY_RUN`, `MAX_SETUPS_PER_MORNING`, etc.). Always manual, via
+  GitHub Settings -- no code path in this repo writes to repo
+  Variables/secrets. Nothing automated attempts this.
+- **Level 3 -- Trade.** The bot opening a position within its own sized
+  risk, once `DRY_RUN=false`. **Automatic, not per-trade-approved** -- this
+  is the one place this system is more autonomous than a cautious default
+  would suggest. The justification is that the approval already happened
+  upstream and is arguably a higher bar than a human rubber-stamp: 5 years
+  of real backtest, 7 adversarial gates, a minimum score. If that bar feels
+  wrong, the lever is `DRY_RUN=true` (log intent, never submit) or
+  `TRADING_HALTED=true` (stop everything), not a per-trade human check that
+  doesn't exist in the code today.
+- **Level 4 -- Money / irreversible.** Going from paper to live
+  (`ALPACA_PAPER=false`), raising the live-trading confirmation, a new API
+  key, a withdrawal. Always human, enforced by `config.py`'s `validate()`
+  refusing to start against a live account without the exact string
+  `CONFIRM_LIVE_TRADING=I-UNDERSTAND-THIS-IS-REAL-MONEY` set on purpose.
+  Alpaca paper accounts also have no real withdrawal capability at all.
 
 ## Golden rules
 - No reason, no test.

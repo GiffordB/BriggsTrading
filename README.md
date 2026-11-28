@@ -108,12 +108,18 @@ into the strategy/scoring code, so a bug there can't bypass it:
 
 Every decision (entry, skip, or "no trade today" and why) is logged to
 `data/decisions_log.jsonl`. Every position that actually closes is logged
-to `data/trades.csv` with its predicted R vs. realized outcome, so the
-desk's own calibration (predicted vs. actual) can be checked over time.
-Both are committed back to the repo by the GitHub Actions workflows using
-GitHub's own built-in token -- no extra secrets needed. The dashboard reads
-them straight from GitHub, including a one-click **Reverse** button on any
-`enter` row that force-closes the position immediately.
+to `data/trades.csv` with its predicted R vs. realized outcome (the actual
+fill, looked up from Alpaca's own order history -- see `src/execution.py`'s
+`_finalize_closed_position`), so the desk's own calibration can be checked
+over time. Both are committed back to the repo by the GitHub Actions
+workflows using GitHub's own built-in token -- no extra secrets needed. The
+dashboard reads them straight from GitHub, including a one-click
+**Reverse** button on any `enter` row that force-closes the position
+immediately, and a **Calibration** section (`src/calibration.py`, computed
+nightly into `research/calibration.json`) showing predicted vs. realized
+mean R per strategy once at least 20 of its trades have closed. It's
+flag-only: a strategy whose live results trail its backtest gets labeled
+"underperforming" for a human to act on, never demoted automatically.
 
 ## Scheduling
 

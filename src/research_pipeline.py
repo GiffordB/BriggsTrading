@@ -10,6 +10,7 @@ import statistics
 from pathlib import Path
 
 from .alpaca_client import AlpacaClient
+from .calibration import compute_calibration
 from .config import Config
 from .ideas import CANDIDATE_STRATEGIES
 from .rank import score_report, write_research_outputs
@@ -134,6 +135,17 @@ def run() -> None:
         "shortlisted": len(shortlisted_names),
     }
     (RESEARCH_DIR / "funnel.json").write_text(json.dumps(funnel, indent=2))
+
+    calibration = compute_calibration()
+    (RESEARCH_DIR / "calibration.json").write_text(json.dumps(calibration, indent=2))
+    for c in calibration:
+        if c["verdict"] == "underperforming":
+            logger.warning(
+                "CALIBRATION: %s realized mean R %.3f trails predicted %.3f by %.3f "
+                "over %d closed trades -- flagged, not auto-demoted",
+                c["strategy_name"], c["realized_mean_r"], c["predicted_mean_r"],
+                c["gap_r"], c["closed_trades"],
+            )
 
 
 if __name__ == "__main__":

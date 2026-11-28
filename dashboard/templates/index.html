@@ -231,8 +231,17 @@
   .idea-id { font-weight: 800; font-size: 17px; color: var(--warning); text-shadow: 0 0 12px rgba(255, 210, 63, 0.5); }
   .idea-name { font-family: var(--sans); font-size: 16px; overflow-wrap: anywhere; }
   .status-badge { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.06em; }
-  .status-badge.survived { color: var(--good); background: color-mix(in srgb, var(--good) 16%, transparent); }
-  .status-badge.killed { color: var(--critical); background: color-mix(in srgb, var(--critical) 16%, transparent); }
+  .status-badge.survived, .status-badge.on_track { color: var(--good); background: color-mix(in srgb, var(--good) 16%, transparent); }
+  .status-badge.killed, .status-badge.underperforming { color: var(--critical); background: color-mix(in srgb, var(--critical) 16%, transparent); }
+  .status-badge.insufficient_data { color: var(--violet); background: color-mix(in srgb, var(--violet) 16%, transparent); }
+
+  .calib-card {
+    background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px 16px; margin-bottom: 8px;
+  }
+  .calib-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .calib-card .name { font-weight: 700; }
+  .calib-card .meta { font-size: 11px; color: var(--text-muted); margin-top: 6px; }
   .gate-list { display: grid; gap: 6px; }
   .gate-line { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: baseline; font-size: 12px; }
   .gate-line .g { font-weight: 700; border: 1px solid currentColor; border-radius: 5px; padding: 2px 6px; text-align: center; }
@@ -463,6 +472,14 @@
     <h3>Seven-gates heatmap</h3>
     <div id="scorecard-cards"><p class="hint">Loading&hellip;</p></div>
     <div class="idea-detail" id="idea-detail" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>Calibration <small>predicted R vs. what actually happened, per strategy</small></h2>
+    <div id="calibration-cards"><p class="hint">Loading&hellip;</p></div>
+    <p class="hint">Flag-only: nothing here changes what the bot trades automatically. A strategy
+      flagged "underperforming" is a decision for a human (demote, re-check the gates, or watch
+      another few weeks) -- see playbook.md.</p>
   </section>
 
   <section>
@@ -894,6 +911,29 @@ function renderScorecard(gatesSummary, shortlist, killedCount) {
   showIdea(keep ? selectedIdea : gatesSummary[0].name);
 }
 
+const CALIB_VERDICT_LABEL = {
+  insufficient_data: 'NOT ENOUGH DATA', on_track: 'ON TRACK', underperforming: 'UNDERPERFORMING',
+};
+
+function renderCalibration(calibration) {
+  const container = document.getElementById('calibration-cards');
+  if (!calibration || calibration.length === 0) {
+    container.innerHTML = '<p class="hint">No closed trades yet -- nothing to calibrate against.</p>';
+    return;
+  }
+  container.innerHTML = calibration.map(c => `
+    <div class="calib-card">
+      <div class="calib-card-head">
+        <span class="name">${escapeHtml(c.strategy_name.replace(/_/g, ' '))}</span>
+        <span class="status-badge ${escapeHtml(c.verdict)}">${CALIB_VERDICT_LABEL[c.verdict] || escapeHtml(c.verdict)}</span>
+      </div>
+      <div class="meta">${c.closed_trades} closed trade${c.closed_trades === 1 ? '' : 's'} (need ${c.min_trades_for_verdict}+ for a verdict)
+        &middot; predicted mean R ${c.predicted_mean_r.toFixed(2)} vs. realized mean R
+        <span class="${c.verdict === 'underperforming' ? 'critical' : c.verdict === 'on_track' ? 'good' : ''}">${c.realized_mean_r.toFixed(2)}</span>
+        &middot; win/loss direction agreed ${c.sign_agreement_pct.toFixed(0)}% of the time</div>
+    </div>`).join('');
+}
+
 function renderFunnel(funnel) {
   const container = document.getElementById('funnel-row');
   if (!funnel) {
@@ -1287,6 +1327,7 @@ async function refresh() {
 
   const research = data.research || {};
   renderScorecard(research.gates_summary, research.shortlist, research.killed_count);
+  renderCalibration(research.calibration);
   renderFunnel(research.funnel);
   renderBaseline(data.baseline);
   renderTicker(data.decisions, research.killed_count, research.shortlist ? research.shortlist.length : null);
