@@ -45,13 +45,14 @@ KILLED_URL = f"{RAW_BASE}/research/killed.md"
 GATES_SUMMARY_URL = f"{RAW_BASE}/research/gates_summary.json"
 FUNNEL_URL = f"{RAW_BASE}/research/funnel.json"
 CALIBRATION_URL = f"{RAW_BASE}/research/calibration.json"
+SCAN_HISTORY_URL = f"{RAW_BASE}/research/scan_history.json"
 
 _decisions_cache: dict = {"data": [], "fetched_at": 0.0}
 _DECISIONS_TTL_SECONDS = 300
 
 _research_cache: dict = {
     "shortlist": [], "killed_count": None, "gates_summary": [], "funnel": None,
-    "calibration": [], "fetched_at": 0.0,
+    "calibration": [], "scan_history": [], "fetched_at": 0.0,
 }
 _RESEARCH_TTL_SECONDS = 900
 
@@ -136,6 +137,11 @@ def _research_summary() -> dict:
             _research_cache["calibration"] = resp.json() if resp.status_code == 200 else []
         except Exception:
             _research_cache["calibration"] = []
+        try:
+            resp = requests.get(SCAN_HISTORY_URL, timeout=10)
+            _research_cache["scan_history"] = resp.json() if resp.status_code == 200 else []
+        except Exception:
+            _research_cache["scan_history"] = []
         _research_cache["fetched_at"] = now
     return {
         "shortlist": _research_cache["shortlist"],
@@ -143,6 +149,7 @@ def _research_summary() -> dict:
         "gates_summary": _research_cache["gates_summary"],
         "funnel": _research_cache["funnel"],
         "calibration": _research_cache["calibration"],
+        "scan_history": _research_cache["scan_history"],
     }
 
 
@@ -304,7 +311,7 @@ def api_data():
         logger.exception("Could not fetch research summary")
         research = {
             "shortlist": [], "killed_count": None, "gates_summary": [], "funnel": None,
-            "calibration": [],
+            "calibration": [], "scan_history": [],
         }
 
     try:

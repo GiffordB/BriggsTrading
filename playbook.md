@@ -70,6 +70,10 @@ means after the 4pm ET close.
   enough trades have closed to say anything (`src/calibration.py`). Flag-only:
   surfaces an "underperforming" strategy for a human to act on; never demotes
   one automatically.
+- `research/scan_history.json` -- a rolling log of the last 30 nightly runs'
+  funnel counts (symbols scanned, anomalies, survivors, shortlisted), used by
+  the dashboard's "Recent runs" strip so the desk's activity reads as ongoing,
+  not just a single latest snapshot.
 - `data/trades.csv` -- every paper trade: entry/exit, size, stop, strategy,
   predicted EV/R, realized R, so predicted vs. realized can be compared later.
 - `data/decisions_log.jsonl` -- audit log of every decision (trade or skip),

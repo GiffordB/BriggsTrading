@@ -7,6 +7,7 @@ execution.py the next morning), and research/backtests/*.json.
 import json
 import logging
 import statistics
+from datetime import datetime, timezone
 from pathlib import Path
 
 from .alpaca_client import AlpacaClient
@@ -33,6 +34,22 @@ def _kelly_pct(trades) -> float:
     if b <= 0:
         return 0.0
     return max(0.0, win_rate - (1 - win_rate) / b)
+
+
+SCAN_HISTORY_MAX_RUNS = 30
+
+
+def _append_scan_history(funnel: dict) -> None:
+    """Appends tonight's funnel counts to a rolling history file so the
+    dashboard can show a strip of recent runs, not just the latest one."""
+    path = RESEARCH_DIR / "scan_history.json"
+    try:
+        history = json.loads(path.read_text()) if path.exists() else []
+    except (json.JSONDecodeError, OSError):
+        history = []
+    history.append(funnel)
+    history = history[-SCAN_HISTORY_MAX_RUNS:]
+    path.write_text(json.dumps(history, indent=2))
 
 
 def run() -> None:
@@ -127,7 +144,9 @@ def run() -> None:
     ]
     (RESEARCH_DIR / "gates_summary.json").write_text(json.dumps(gates_summary, indent=2))
 
+    generated_at = datetime.now(timezone.utc).isoformat()
     funnel = {
+        "generated_at": generated_at,
         "symbols_scanned": len(symbol_bars),
         "anomalies_tonight": len(tonight),
         "ideas_tested": len(reports),
@@ -135,6 +154,8 @@ def run() -> None:
         "shortlisted": len(shortlisted_names),
     }
     (RESEARCH_DIR / "funnel.json").write_text(json.dumps(funnel, indent=2))
+
+    _append_scan_history(funnel)
 
     calibration = compute_calibration()
     (RESEARCH_DIR / "calibration.json").write_text(json.dumps(calibration, indent=2))

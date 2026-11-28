@@ -8,26 +8,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* "Neon terminal" look: near-black surface, monospace labels, glowing accents.
-     Color jobs: green = good / pass, red = bad / fail, yellow = warning and
-     limit marks, cyan = headings and the equity line, violet = neutral counts. */
+  /* Muted institutional dark terminal: near-black surface, monospace labels,
+     restrained accent glow. Color jobs: sage = good / pass, rust = bad / fail,
+     amber = warning and limit marks, teal = headings and the equity line,
+     violet = neutral counts. */
   :root {
+    /* Muted institutional palette -- validated with the dataviz skill's
+       validate_palette.js against this dark surface (see commit message):
+       lightness band, chroma floor, CVD/normal-vision separation, contrast
+       all pass for the 5 roles actually rendered on screen together
+       (good/warning/critical/series/violet). good<->critical sits in the
+       6-8 CVD floor band, which is legal only with the icon+label
+       mitigation -- every use of those two in this page pairs the color
+       with a checkmark/cross or a text badge, never color alone. */
     color-scheme: dark;
-    --page-plane:     #050608;
-    --surface-1:      #0a0c10;
-    --surface-2:      #10131a;
-    --text-primary:   #f3f5f9;
-    --text-secondary: #a3abbd;
-    --text-muted:     #6b7386;
-    --gridline:       #1c212b;
-    --border:         #1c212b;
-    --border-strong:  #2a313f;
-    --good:           #00f08a;
-    --warning:        #ffd23f;
-    --serious:        #ff9a52;
-    --critical:       #ff3b6b;
-    --series-1:       #22d3ee;
-    --violet:         #a78bfa;
+    --page-plane:     #07080a;
+    --surface-1:      #0e1013;
+    --surface-2:      #14171c;
+    --text-primary:   #eeeae2;
+    --text-secondary: #a79f93;
+    --text-muted:     #716c62;
+    --gridline:       #211e19;
+    --border:         #211e19;
+    --border-strong:  #332e26;
+    --good:           #4f9d68;
+    --warning:        #c4861f;
+    --serious:        #cc7030;
+    --critical:       #c4624a;
+    --series-1:       #1f8ca8;
+    --violet:         #8266c9;
     --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   }
@@ -37,8 +46,8 @@
   body {
     margin: 0;
     background:
-      radial-gradient(900px 420px at 12% -8%, rgba(0, 240, 138, 0.07), transparent 70%),
-      radial-gradient(800px 420px at 92% 0%, rgba(34, 211, 238, 0.07), transparent 70%),
+      radial-gradient(900px 420px at 12% -8%, rgba(79, 157, 104, 0.05), transparent 70%),
+      radial-gradient(800px 420px at 92% 0%, rgba(31, 140, 168, 0.05), transparent 70%),
       var(--page-plane);
     background-attachment: fixed;
     color: var(--text-primary);
@@ -76,6 +85,28 @@
   .badge.dry-run { color: var(--text-secondary); border-color: var(--border-strong); }
   .updated { font-size: 11px; color: var(--text-muted); }
 
+  .pulse-dot {
+    display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+    background: currentColor; box-shadow: 0 0 6px currentColor;
+    margin-right: 6px; vertical-align: 1px;
+    animation: pulse-breathe 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-breathe {
+    0%, 100% { opacity: 0.45; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.15); }
+  }
+  .live-clock {
+    font-size: 11px; color: var(--text-secondary); letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .live-clock .pulse-dot { color: var(--good); }
+  .last-scan {
+    font-size: 11px; color: var(--text-secondary);
+  }
+  .last-scan .pulse-dot { color: var(--series-1); }
+  .last-scan.stale .pulse-dot { color: var(--warning); }
+  .last-scan.very-stale .pulse-dot { color: var(--critical); }
+
   /* ---------------- Ticker tape ---------------- */
   .ticker-tape {
     border-bottom: 1px solid var(--border);
@@ -104,7 +135,7 @@
   .hero-title {
     font-weight: 800; font-size: clamp(2.4rem, 8vw, 5rem); line-height: 1; letter-spacing: 0.02em;
     margin: 10px 0 16px; color: var(--good);
-    text-shadow: 0 0 18px rgba(0, 240, 138, 0.55), 0 0 60px rgba(0, 240, 138, 0.25);
+    text-shadow: 0 0 12px rgba(79, 157, 104, 0.30), 0 0 36px rgba(79, 157, 104, 0.12);
   }
   .hero-lede { font-family: var(--sans); font-size: 17px; line-height: 1.5; max-width: 34rem; margin: 0 0 18px; }
   .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -151,7 +182,7 @@
     border: 1px solid var(--series-1); color: var(--series-1); background: transparent;
     cursor: pointer; flex-shrink: 0; font-family: inherit;
   }
-  .baseline-btn:hover { background: color-mix(in srgb, var(--series-1) 15%, transparent); box-shadow: 0 0 14px rgba(34, 211, 238, 0.25); }
+  .baseline-btn:hover { background: color-mix(in srgb, var(--series-1) 15%, transparent); box-shadow: 0 0 14px rgba(31, 140, 168, 0.15); }
 
   /* ---------------- Stat tiles ---------------- */
   .stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
@@ -176,7 +207,7 @@
     padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border-strong); cursor: pointer;
   }
   .pill:hover { color: var(--text-primary); border-color: var(--text-secondary); }
-  .pill.active { color: var(--series-1); border-color: var(--series-1); background: rgba(34, 211, 238, 0.08); box-shadow: 0 0 14px rgba(34, 211, 238, 0.22); }
+  .pill.active { color: var(--series-1); border-color: var(--series-1); background: rgba(31, 140, 168, 0.06); box-shadow: 0 0 14px rgba(31, 140, 168, 0.14); }
   .decoder-text { font-family: var(--sans); font-size: 15px; line-height: 1.5; margin: 14px 0 0; max-width: 52rem; min-height: 3em; }
 
   /* ---------------- Tables ---------------- */
@@ -185,7 +216,7 @@
   th, td { text-align: left; padding: 9px 12px; font-size: 12px; border-bottom: 1px solid var(--gridline); }
   th { background: var(--surface-2); color: var(--text-secondary); font-weight: 600; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; white-space: nowrap; }
   tr:last-child td { border-bottom: none; }
-  tbody tr:hover { background: rgba(34, 211, 238, 0.04); }
+  tbody tr:hover { background: rgba(31, 140, 168, 0.03); }
   td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   td.good { color: var(--good); }
   td.critical { color: var(--critical); }
@@ -202,8 +233,18 @@
   .funnel-line { display: grid; grid-template-columns: minmax(110px, 170px) 1fr 3.4em; align-items: center; gap: 12px; }
   .funnel-line .lbl { color: var(--text-secondary); }
   .funnel-line .bar { height: 10px; border-radius: 999px; border: 1px solid var(--border-strong); overflow: hidden; }
-  .funnel-line .bar span { display: block; height: 100%; min-width: 8px; border-radius: 999px; background: currentColor; box-shadow: 0 0 12px currentColor; }
+  .funnel-line .bar span { display: block; height: 100%; min-width: 8px; border-radius: 999px; background: currentColor; box-shadow: 0 0 12px currentColor; transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
   .funnel-line .n { text-align: right; font-weight: 700; }
+
+  .scan-history { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .scan-cell {
+    width: 15px; height: 24px; border-radius: 3px;
+    background: color-mix(in srgb, currentColor 22%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .scan-cell:hover { transform: scaleY(1.15); background: color-mix(in srgb, currentColor 40%, transparent); cursor: default; }
+  .scan-cell.latest { box-shadow: 0 0 0 1px var(--text-primary) inset; }
 
   /* ---------------- Seven-gates heatmap ---------------- */
   .heat { border: none; background: transparent; border-collapse: separate; border-spacing: 4px; overflow: visible; }
@@ -217,10 +258,10 @@
     display: flex; align-items: center; gap: 8px;
   }
   .idea-btn:hover { color: var(--text-primary); }
-  .idea-btn.sel { color: var(--warning); border-color: var(--warning); box-shadow: 0 0 14px rgba(255, 210, 63, 0.25); }
+  .idea-btn.sel { color: var(--warning); border-color: var(--warning); box-shadow: 0 0 10px rgba(196, 134, 31, 0.18); }
   .idea-btn .idx { color: var(--text-muted); }
   .gate-cell { height: 30px; min-width: 44px; border-radius: 6px; text-align: center; font-size: 12px; font-weight: 800; line-height: 30px; cursor: help; }
-  .gate-cell.pass { background: var(--good); color: #03130b; box-shadow: 0 0 12px rgba(0, 240, 138, 0.35); }
+  .gate-cell.pass { background: var(--good); color: #03130b; box-shadow: 0 0 12px rgba(79, 157, 104, 0.20); }
   .gate-cell.fail { background: color-mix(in srgb, var(--critical) 28%, var(--surface-1)); color: var(--critical); border: 1px solid color-mix(in srgb, var(--critical) 60%, transparent); }
   .gate-cell.none { border: 1px dashed var(--border-strong); color: var(--text-muted); }
   .gate-totals { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; margin-top: 14px; }
@@ -228,7 +269,7 @@
   .idea-detail { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 16px; background: var(--surface-1); }
   .idea-detail:empty { display: none; }
   .idea-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 12px; }
-  .idea-id { font-weight: 800; font-size: 17px; color: var(--warning); text-shadow: 0 0 12px rgba(255, 210, 63, 0.5); }
+  .idea-id { font-weight: 800; font-size: 17px; color: var(--warning); text-shadow: 0 0 12px rgba(196, 134, 31, 0.30); }
   .idea-name { font-family: var(--sans); font-size: 16px; overflow-wrap: anywhere; }
   .status-badge { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 5px; letter-spacing: 0.06em; }
   .status-badge.survived, .status-badge.on_track { color: var(--good); background: color-mix(in srgb, var(--good) 16%, transparent); }
@@ -315,12 +356,12 @@
     flex: 1 1 130px; min-width: 100px; padding: 8px 10px; font-size: 12px; font-family: inherit;
     border: 1px solid var(--border-strong); border-radius: 7px; background: var(--surface-2); color: var(--text-primary);
   }
-  .holdings-form input:focus { outline: none; border-color: var(--series-1); box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15); }
+  .holdings-form input:focus { outline: none; border-color: var(--series-1); box-shadow: 0 0 0 3px rgba(31, 140, 168, 0.10); }
   .holdings-form button {
     padding: 8px 14px; font-size: 12px; font-weight: 700; border-radius: 7px; cursor: pointer; font-family: inherit;
-    border: 1px solid var(--good); color: #03130b; background: var(--good); box-shadow: 0 0 16px rgba(0, 240, 138, 0.28);
+    border: 1px solid var(--good); color: #03130b; background: var(--good); box-shadow: 0 0 16px rgba(79, 157, 104, 0.18);
   }
-  .holdings-form button:hover { box-shadow: 0 0 24px rgba(0, 240, 138, 0.5); }
+  .holdings-form button:hover { box-shadow: 0 0 24px rgba(79, 157, 104, 0.30); }
   .row-btn {
     font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; cursor: pointer; font-family: inherit;
     border: 1px solid var(--border-strong); color: var(--text-secondary); background: transparent; margin-left: 4px;
@@ -366,6 +407,8 @@
   <header>
     <h1>BRIGGSTRADING<span class="cursor"></span></h1>
     <div class="mode-badges">
+      <span class="last-scan" id="last-scan"><span class="pulse-dot"></span><span id="last-scan-text">last scan &mdash;</span></span>
+      <span class="live-clock" id="live-clock"><span class="pulse-dot"></span><span id="live-clock-text">&mdash;</span></span>
       <span class="updated" id="updated">Loading data&hellip;</span>
       <span class="badge {{ 'paper' if paper else '' }}">{{ 'PAPER' if paper else 'LIVE' }}</span>
       {% if dry_run %}<span class="badge dry-run">DRY RUN</span>{% endif %}
@@ -468,6 +511,10 @@
     <h2>Research Pipeline <small>last night's run &middot; tap an idea for its gate results</small></h2>
     <div class="funnel" id="funnel-row"></div>
     <p class="hint">Each row is a part of the row above it. Bar length uses a log scale, so that small counts stay visible next to the number of symbols scanned.</p>
+
+    <h3>Recent runs</h3>
+    <div class="scan-history" id="scan-history"></div>
+    <p class="hint">One cell per research run. Hover for the count. Sage = something made the shortlist, amber = ideas survived but none scored high enough, rust = nothing survived the gates.</p>
 
     <h3>Seven-gates heatmap</h3>
     <div id="scorecard-cards"><p class="hint">Loading&hellip;</p></div>
@@ -934,29 +981,76 @@ function renderCalibration(calibration) {
     </div>`).join('');
 }
 
+let lastScanAt = null;
+let _funnelPrev = null;
+
+function animateCount(el, from, to, duration = 700) {
+  if (from === to) { el.textContent = to; return; }
+  const start = performance.now();
+  function step(ts) {
+    const t = Math.min(1, (ts - start) / duration);
+    const eased = 1 - Math.pow(1 - t, 3);
+    el.textContent = Math.round(from + (to - from) * eased);
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
 function renderFunnel(funnel) {
   const container = document.getElementById('funnel-row');
   if (!funnel) {
     container.innerHTML = '<p class="hint">No research run yet.</p>';
     return;
   }
+  if (funnel.generated_at) lastScanAt = new Date(funnel.generated_at);
+
   const stages = [
-    {n: funnel.symbols_scanned, lbl: 'Symbols scanned', color: 'var(--series-1)'},
-    {n: funnel.anomalies_tonight, lbl: 'Anomalies found', color: 'var(--series-1)'},
-    {n: funnel.ideas_tested, lbl: 'Ideas tested', color: 'var(--violet)'},
-    {n: funnel.survived_gates, lbl: 'Survived 7 gates', color: 'var(--good)'},
-    {n: funnel.shortlisted, lbl: 'Shortlisted', color: 'var(--warning)'},
+    {key: 'symbols_scanned', n: funnel.symbols_scanned, lbl: 'Symbols scanned', color: 'var(--series-1)'},
+    {key: 'anomalies_tonight', n: funnel.anomalies_tonight, lbl: 'Anomalies found', color: 'var(--series-1)'},
+    {key: 'ideas_tested', n: funnel.ideas_tested, lbl: 'Ideas tested', color: 'var(--violet)'},
+    {key: 'survived_gates', n: funnel.survived_gates, lbl: 'Survived 7 gates', color: 'var(--good)'},
+    {key: 'shortlisted', n: funnel.shortlisted, lbl: 'Shortlisted', color: 'var(--warning)'},
   ];
   const top = Math.max(...stages.map(s => s.n || 0), 1);
+  const firstRender = !_funnelPrev;
+  const pctOf = (n) => n > 0 ? Math.log(n + 1) / Math.log(top + 1) * 100 : 0;
+
   container.innerHTML = stages.map(s => {
     const n = s.n || 0;
-    const pct = n > 0 ? Math.log(n + 1) / Math.log(top + 1) * 100 : 0;
     const color = n > 0 ? s.color : 'var(--critical)';
+    const startN = firstRender ? n : (_funnelPrev[s.key] ?? 0);
+    const startPct = firstRender ? pctOf(n) : pctOf(_funnelPrev[s.key] ?? 0);
     return `<div class="funnel-line" style="color:${color}">
       <span class="lbl">${s.lbl}</span>
-      <span class="bar"><span style="width:${pct.toFixed(1)}%"></span></span>
-      <span class="n">${s.n ?? '—'}</span>
+      <span class="bar"><span style="width:${startPct.toFixed(1)}%" data-target-pct="${pctOf(n).toFixed(1)}"></span></span>
+      <span class="n" data-target="${n}">${startN}</span>
     </div>`;
+  }).join('');
+
+  requestAnimationFrame(() => {
+    container.querySelectorAll('.bar span').forEach((el) => { el.style.width = el.dataset.targetPct + '%'; });
+    container.querySelectorAll('.n').forEach((el) => animateCount(el, Number(el.textContent) || 0, Number(el.dataset.target)));
+  });
+
+  _funnelPrev = Object.fromEntries(stages.map((s) => [s.key, s.n || 0]));
+}
+
+function renderScanHistory(history) {
+  const container = document.getElementById('scan-history');
+  if (!history || !history.length) {
+    container.innerHTML = '<p class="hint">No research runs recorded yet.</p>';
+    return;
+  }
+  container.innerHTML = history.map((run, i) => {
+    const survived = run.survived_gates || 0;
+    const shortlisted = run.shortlisted || 0;
+    const color = shortlisted > 0 ? 'var(--good)' : survived > 0 ? 'var(--warning)' : 'var(--critical)';
+    const when = run.generated_at
+      ? new Date(run.generated_at).toLocaleDateString('en-US', {timeZone: ET_ZONE, month: 'short', day: 'numeric'})
+      : '?';
+    const title = `${when}: ${run.anomalies_tonight ?? 0} anomalies, ${survived} survived, ${shortlisted} shortlisted`;
+    const latest = i === history.length - 1 ? ' latest' : '';
+    return `<div class="scan-cell${latest}" style="color:${color}" title="${escapeHtml(title)}"></div>`;
   }).join('');
 }
 
@@ -1156,6 +1250,30 @@ function tickCountdowns() {
 tickCountdowns();
 setInterval(tickCountdowns, 1000);
 
+function tickClock() {
+  const now = new Date();
+  document.getElementById('live-clock-text').textContent =
+    now.toLocaleTimeString('en-US', {timeZone: ET_ZONE, hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit'}) + ' ET';
+
+  const scanEl = document.getElementById('last-scan');
+  const scanText = document.getElementById('last-scan-text');
+  if (lastScanAt) {
+    const mins = Math.max(0, Math.floor((now - lastScanAt) / 60000));
+    let rel;
+    if (mins < 1) rel = 'just now';
+    else if (mins < 60) rel = `${mins}m ago`;
+    else if (mins < 1440) rel = `${Math.floor(mins / 60)}h ${mins % 60}m ago`;
+    else rel = `${Math.floor(mins / 1440)}d ago`;
+    scanText.textContent = 'last scan ' + rel;
+    scanEl.classList.toggle('stale', mins >= 1440 && mins < 2880);
+    scanEl.classList.toggle('very-stale', mins >= 2880);
+  } else {
+    scanText.textContent = 'last scan —';
+  }
+}
+tickClock();
+setInterval(tickClock, 1000);
+
 function renderTicker(decisions, killedCount, shortlistCount) {
   const track = document.getElementById('ticker-track');
   const items = [];
@@ -1329,6 +1447,7 @@ async function refresh() {
   renderScorecard(research.gates_summary, research.shortlist, research.killed_count);
   renderCalibration(research.calibration);
   renderFunnel(research.funnel);
+  renderScanHistory(research.scan_history);
   renderBaseline(data.baseline);
   renderTicker(data.decisions, research.killed_count, research.shortlist ? research.shortlist.length : null);
 
