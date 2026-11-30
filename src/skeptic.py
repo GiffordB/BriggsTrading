@@ -127,23 +127,42 @@ def _gate_robustness(
     )
 
 
-def _gate_luck_check(base_trades: list[Trade]) -> GateResult:
+def _gate_luck_check(base_trades: list[Trade], multiple_testing_n: int = 1) -> GateResult:
+    """Bootstrap luck check, Bonferroni-adjusted for how many distinct
+    strategies the desk has ever tested (multiple_testing_n). A fixed worst-5%
+    bar gets easier to clear by pure chance the more strategies you try --
+    McLean & Pontiff (2016) found published signals keep about 42% of their
+    in-sample return after publication, largely because "found by testing
+    enough things" and "a real edge" look identical in a single trial. The
+    adjusted percentile (5% / n, same idea as alpha / n) raises the bar as
+    the desk's own lifetime trial count grows, so a strategy that only
+    clears gate because it's the Nth thing tried needs correspondingly
+    stronger evidence, not the same fixed 1-in-20 bar every strategy gets
+    regardless of how many have been tried before it.
+    """
     if len(base_trades) < 20:
         return GateResult("luck_check", False, "too few trades for a meaningful Monte Carlo")
+    n = max(1, multiple_testing_n)
+    adjusted_percentile = MONTE_CARLO_PERCENTILE / n
+    # More iterations as the bar tightens, so the cutoff always lands on a
+    # real sample instead of rounding down to nothing -- aim for at least
+    # ~10 resamples below the cutoff, capped so a large n can't make a
+    # single nightly run pay for an unbounded bootstrap.
+    iterations = min(50_000, max(MONTE_CARLO_ITERATIONS, int(10 / (adjusted_percentile / 100))))
+    cutoff_idx = max(1, int(iterations * adjusted_percentile / 100))
+
     r_values = [t.r_multiple for t in base_trades]
     rng = random.Random(1337)
     resampled_means = [
-        statistics.mean(rng.choices(r_values, k=len(r_values)))
-        for _ in range(MONTE_CARLO_ITERATIONS)
+        statistics.mean(rng.choices(r_values, k=len(r_values))) for _ in range(iterations)
     ]
     resampled_means.sort()
-    cutoff_idx = int(MONTE_CARLO_ITERATIONS * MONTE_CARLO_PERCENTILE / 100)
-    worst_5pct = resampled_means[cutoff_idx]
-    ok = worst_5pct > 0
+    worst_pct = resampled_means[cutoff_idx]
+    ok = worst_pct > 0
     return GateResult(
         "luck_check", ok,
-        f"worst {MONTE_CARLO_PERCENTILE}% of {MONTE_CARLO_ITERATIONS} bootstrap resamples: "
-        f"mean R={worst_5pct:.3f}",
+        f"worst {adjusted_percentile:.3f}% of {iterations} bootstrap resamples "
+        f"(5% / {n} strategies ever tested): mean R={worst_pct:.3f}",
     )
 
 
@@ -185,8 +204,15 @@ def _gate_sample_size(base_trades: list[Trade], min_trades: int) -> GateResult:
 
 
 def run_gates(
-    strategy: StrategyDef, symbol_bars: dict[str, list[dict]], min_trades: int = 50
+    strategy: StrategyDef,
+    symbol_bars: dict[str, list[dict]],
+    min_trades: int = 50,
+    multiple_testing_n: int = 1,
 ) -> SkepticReport:
+    """multiple_testing_n is the count of distinct strategies the desk has
+    ever tested (see research_pipeline.py's tested-strategies log) -- passed
+    through to the luck-check gate's Bonferroni adjustment. Defaults to 1
+    (no adjustment) so every other caller/test keeps today's fixed 5% bar."""
     base_trades = run_backtest(symbol_bars, strategy)
 
     gates = [
@@ -194,7 +220,7 @@ def run_gates(
         _gate_costs(strategy, symbol_bars, base_trades),
         _gate_out_of_sample(base_trades),
         _gate_robustness(strategy, symbol_bars, base_trades),
-        _gate_luck_check(base_trades),
+        _gate_luck_check(base_trades, multiple_testing_n),
         _gate_baseline(strategy, symbol_bars, base_trades),
         _gate_sample_size(base_trades, min_trades),
     ]

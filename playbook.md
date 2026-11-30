@@ -47,7 +47,11 @@ means after the 4pm ET close.
 4. **Skeptic**: every idea must pass all 7 gates (see src/skeptic.py) --
    Reason, Costs (2x stress), Out-of-sample, Robustness, Luck check (Monte
    Carlo), Baseline comparison, Sample size. Most ideas die here. That's the
-   system working, not failing.
+   system working, not failing. The Luck check's bar tightens on its own as
+   the desk tries more strategies over its lifetime (Bonferroni-style: 5% /
+   N strategies ever tested, tracked in `research/tested_strategies.json`)
+   -- a fixed bar gets easier to clear by chance the more things you try,
+   so it isn't fixed here either.
 5. **Rank**: survivors are scored 0-10 (Evidence/Fit/Trade quality). Only
    scores of 8+ make the morning shortlist.
 6. **Execute** (before open): read the shortlist, size each entry by risk
@@ -74,6 +78,11 @@ means after the 4pm ET close.
   funnel counts (symbols scanned, anomalies, survivors, shortlisted), used by
   the dashboard's "Recent runs" strip so the desk's activity reads as ongoing,
   not just a single latest snapshot.
+- `research/tested_strategies.json` -- permanent, append-only: every distinct
+  strategy name ever tested and when it was first seen. Unlike killed.md and
+  shortlist.md, which get overwritten each run with only that night's
+  results, this never shrinks -- it's the desk's lifetime trial count, used
+  by the Luck check gate's Bonferroni adjustment.
 - `data/trades.csv` -- every paper trade: entry/exit, size, stop, strategy,
   predicted EV/R, realized R, so predicted vs. realized can be compared later.
 - `data/decisions_log.jsonl` -- audit log of every decision (trade or skip),

@@ -33,7 +33,10 @@ Rank: score 0-10, shortlist  -->   Submit bracket paper orders via Alpaca
   (entry, stop, target, max holding period, and who the losing side is).
 - `src/backtest.py` -- vectorized backtester with modeled spread/slippage.
 - `src/skeptic.py` -- the 7 gates (Reason, Costs, Out-of-sample, Robustness,
-  Luck check / Monte Carlo, Baseline comparison, Sample size).
+  Luck check / Monte Carlo, Baseline comparison, Sample size). The Luck
+  check's bar is Bonferroni-adjusted by how many distinct strategies the
+  desk has ever tested (`research/tested_strategies.json`), so it doesn't
+  get easier to pass by chance as more strategies are tried over time.
 - `src/rank.py` -- scores survivors 0-10, writes `research/shortlist.md` /
   `research/killed.md` / `research/backtests/*.json`.
 - `src/research_pipeline.py` -- nightly orchestration (`python -m src.main

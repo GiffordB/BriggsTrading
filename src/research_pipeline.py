@@ -52,6 +52,25 @@ def _append_scan_history(funnel: dict) -> None:
     path.write_text(json.dumps(history, indent=2))
 
 
+def _update_tested_strategies_log(strategy_names: list[str]) -> int:
+    """Permanent, append-only record of every distinct strategy name the desk
+    has ever tested -- unlike killed.md/shortlist.md, which get overwritten
+    each run with only tonight's results, this is what the luck-check gate's
+    multiple-comparisons adjustment needs: the desk's whole lifetime trial
+    count, not how many strategies happen to be in ideas.py tonight. Returns
+    that count so this run's gates can use it."""
+    path = RESEARCH_DIR / "tested_strategies.json"
+    try:
+        log: dict[str, str] = json.loads(path.read_text()) if path.exists() else {}
+    except (json.JSONDecodeError, OSError):
+        log = {}
+    today = datetime.now(timezone.utc).date().isoformat()
+    for name in strategy_names:
+        log.setdefault(name, today)
+    path.write_text(json.dumps(log, indent=2, sort_keys=True))
+    return len(log)
+
+
 def run() -> None:
     config = Config()
     config.validate()
@@ -85,10 +104,22 @@ def run() -> None:
         )
     (RESEARCH_DIR / "ideas.md").write_text("".join(ideas_lines))
 
+    cumulative_strategies_tested = _update_tested_strategies_log(
+        [s.name for s in CANDIDATE_STRATEGIES]
+    )
+    logger.info(
+        "%d distinct strategies tested in this desk's lifetime -- luck-check "
+        "gate adjusts its bar accordingly", cumulative_strategies_tested,
+    )
+
     reports = []
     for strategy in CANDIDATE_STRATEGIES:
         logger.info("Running Skeptic gates on %s", strategy.name)
-        report = run_gates(strategy, symbol_bars, min_trades=config.min_backtest_trades)
+        report = run_gates(
+            strategy, symbol_bars,
+            min_trades=config.min_backtest_trades,
+            multiple_testing_n=cumulative_strategies_tested,
+        )
         for gate in report.gates:
             logger.info(
                 "  [%s] %s: %s", "PASS" if gate.passed else "FAIL", gate.name, gate.detail
