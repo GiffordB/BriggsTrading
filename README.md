@@ -201,6 +201,13 @@ disabled.
   rolling 12-month-train/3-month-test-repeated design. Good enough to catch
   an edge that only existed in one era of data; not as rigorous as true
   rolling walk-forward.
+- **No gate has ever seen a real bear market.** `BACKTEST_YEARS` is set to 6
+  because that's the actual floor of the free Alpaca IEX feed for long-lived
+  large caps (`scripts/check_data_range.py` confirmed ~2020-07 for an 8-symbol
+  sample on 2026-11-30), not because 6 years is "enough" -- it doesn't reach
+  2008 or the COVID crash, so every strategy's Out-of-sample and Robustness
+  results are from one fairly calm regime. A real crisis-regime test would
+  need a paid data source with deeper history; nothing here does that today.
 - Only trades symbols Alpaca can trade (all of the fixed universe should
   qualify, but `is_tradable` is still checked before every entry).
 - **The Robustness gate's parameter sweep (`src/vbt_robustness.py`, via

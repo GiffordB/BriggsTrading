@@ -26,7 +26,7 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           ALPACA_PAPER: ${{ vars.ALPACA_PAPER || 'true' }}
-          BACKTEST_YEARS: ${{ vars.BACKTEST_YEARS || '5' }}
+          BACKTEST_YEARS: ${{ vars.BACKTEST_YEARS || '6' }}
           MIN_SHORTLIST_SCORE: ${{ vars.MIN_SHORTLIST_SCORE || '8.0' }}
           MIN_BACKTEST_TRADES: ${{ vars.MIN_BACKTEST_TRADES || '50' }}
         run: python -m src.main research

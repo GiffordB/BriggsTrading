@@ -36,8 +36,13 @@ class Config:
     kelly_fraction_cap: float = float(os.getenv("KELLY_FRACTION_CAP", "0.25"))
 
     # --- Research pipeline (src/research_pipeline.py) ---
-    # How many years of daily bars to backtest over.
-    backtest_years: int = int(os.getenv("BACKTEST_YEARS", "5"))
+    # How many years of daily bars to backtest over. 6, not a round 5, because
+    # that's what the free IEX feed's real floor actually supports (confirmed
+    # via scripts/check_data_range.py: ~2020-07 for long-lived large caps,
+    # nowhere near 2008 or the COVID crash) -- asking for more than exists is
+    # safe and just returns what's there, so this uses the full real window
+    # instead of leaving over a year of it unused.
+    backtest_years: int = int(os.getenv("BACKTEST_YEARS", "6"))
     # Only strategies scoring at or above this (out of 10, see src/rank.py)
     # make the morning shortlist.
     min_shortlist_score: float = float(os.getenv("MIN_SHORTLIST_SCORE", "8.0"))
