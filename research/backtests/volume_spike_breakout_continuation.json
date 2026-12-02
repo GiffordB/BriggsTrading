@@ -26,12 +26,12 @@
     {
       "name": "luck_check",
       "passed": true,
-      "detail": "worst 1.667% of 1000 bootstrap resamples (5% / 3 strategies ever tested): mean R=0.031"
+      "detail": "worst 1.667% of 1000 bootstrap resamples (5% / 3 strategies ever tested): mean R=0.030"
     },
     {
       "name": "baseline",
       "passed": true,
-      "detail": "strategy mean R=0.076 vs random-entry mean R=0.049 (2178 trades); universe buy-hold mean return=93.9% over the same window (informational, not R-comparable)"
+      "detail": "strategy mean R=0.076 vs random-entry mean R=0.067 (2178 trades); universe buy-hold mean return=96.3% over the same window (informational, not R-comparable)"
     },
     {
       "name": "sample_size",
@@ -40,5 +40,5 @@
     }
   ],
   "num_trades": 2178,
-  "mean_r": 0.0756474443240913
+  "mean_r": 0.07559238968500565
 }
