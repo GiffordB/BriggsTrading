@@ -3,6 +3,6 @@ Generated from 3 candidate ideas.
 
 ## volume_spike_breakout_continuation -- score 7.0/10
 - Evidence: 3.0/4, Fit: 3.0/3, Trade quality: 1.0/3
-- 2178 out-of-sample trades, mean R = 0.076
+- 2177 out-of-sample trades, mean R = 0.074
 
 **No strategy scored >= 8.0. No trade today -- that's a valid outcome, not a bug.**

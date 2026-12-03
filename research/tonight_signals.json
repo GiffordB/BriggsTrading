@@ -1,1 +1,42 @@
-[]
+[
+  {
+    "symbol": "ABT",
+    "date": "2026-12-03",
+    "anomaly": "gap_down"
+  },
+  {
+    "symbol": "ADBE",
+    "date": "2026-12-03",
+    "anomaly": "gap_down"
+  },
+  {
+    "symbol": "CRM",
+    "date": "2026-12-03",
+    "anomaly": "volume_spike"
+  },
+  {
+    "symbol": "CRM",
+    "date": "2026-12-03",
+    "anomaly": "gap_down"
+  },
+  {
+    "symbol": "IBM",
+    "date": "2026-12-03",
+    "anomaly": "volume_spike"
+  },
+  {
+    "symbol": "NOW",
+    "date": "2026-12-03",
+    "anomaly": "gap_down"
+  },
+  {
+    "symbol": "NVDA",
+    "date": "2026-12-03",
+    "anomaly": "gap_down"
+  },
+  {
+    "symbol": "PNC",
+    "date": "2026-12-03",
+    "anomaly": "volume_spike"
+  }
+]
