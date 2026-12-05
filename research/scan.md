@@ -1,9 +1,15 @@
-# Scan -- 8 anomalies found tonight
-- ABT: gap_down on 2026-12-03
-- ADBE: gap_down on 2026-12-03
-- CRM: volume_spike on 2026-12-03
-- CRM: gap_down on 2026-12-03
-- IBM: volume_spike on 2026-12-03
-- NOW: gap_down on 2026-12-03
-- NVDA: gap_down on 2026-12-03
-- PNC: volume_spike on 2026-12-03
+# Scan -- 14 anomalies found tonight
+- AMAT: gap_down on 2026-12-04
+- AMD: gap_down on 2026-12-04
+- ANET: gap_down on 2026-12-04
+- AVGO: gap_down on 2026-12-04
+- CDNS: gap_down on 2026-12-04
+- INTC: gap_down on 2026-12-04
+- KLAC: gap_down on 2026-12-04
+- LRCX: gap_down on 2026-12-04
+- MU: gap_down on 2026-12-04
+- NVDA: gap_down on 2026-12-04
+- ORCL: gap_down on 2026-12-04
+- QCOM: gap_down on 2026-12-04
+- SNPS: gap_down on 2026-12-04
+- TXN: gap_down on 2026-12-04
