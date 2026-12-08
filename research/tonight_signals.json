@@ -1,72 +1,62 @@
 [
   {
     "symbol": "AMAT",
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "anomaly": "gap_down"
   },
   {
     "symbol": "AMD",
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "anomaly": "gap_down"
   },
   {
     "symbol": "ANET",
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "anomaly": "gap_down"
   },
   {
     "symbol": "AVGO",
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "anomaly": "gap_down"
   },
   {
-    "symbol": "CDNS",
-    "date": "2026-12-04",
+    "symbol": "CAT",
+    "date": "2026-12-07",
+    "anomaly": "gap_down"
+  },
+  {
+    "symbol": "ETN",
+    "date": "2026-12-07",
     "anomaly": "gap_down"
   },
   {
     "symbol": "INTC",
-    "date": "2026-12-04",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "KLAC",
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "anomaly": "gap_down"
   },
   {
     "symbol": "LRCX",
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "anomaly": "gap_down"
   },
   {
     "symbol": "MU",
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "anomaly": "gap_down"
   },
   {
     "symbol": "NVDA",
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "anomaly": "gap_down"
   },
   {
     "symbol": "ORCL",
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "anomaly": "gap_down"
   },
   {
-    "symbol": "QCOM",
-    "date": "2026-12-04",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "SNPS",
-    "date": "2026-12-04",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "TXN",
-    "date": "2026-12-04",
+    "symbol": "TSLA",
+    "date": "2026-12-07",
     "anomaly": "gap_down"
   }
 ]
