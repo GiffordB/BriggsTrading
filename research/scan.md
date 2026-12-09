@@ -1,13 +1,3 @@
-# Scan -- 12 anomalies found tonight
-- AMAT: gap_down on 2026-12-07
-- AMD: gap_down on 2026-12-07
-- ANET: gap_down on 2026-12-07
-- AVGO: gap_down on 2026-12-07
-- CAT: gap_down on 2026-12-07
-- ETN: gap_down on 2026-12-07
-- INTC: gap_down on 2026-12-07
-- LRCX: gap_down on 2026-12-07
-- MU: gap_down on 2026-12-07
-- NVDA: gap_down on 2026-12-07
-- ORCL: gap_down on 2026-12-07
-- TSLA: gap_down on 2026-12-07
+# Scan -- 2 anomalies found tonight
+- T: gap_down on 2026-12-08
+- T: volatility_expansion_down on 2026-12-08

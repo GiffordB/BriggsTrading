@@ -1,62 +1,12 @@
 [
   {
-    "symbol": "AMAT",
-    "date": "2026-12-07",
+    "symbol": "T",
+    "date": "2026-12-08",
     "anomaly": "gap_down"
   },
   {
-    "symbol": "AMD",
-    "date": "2026-12-07",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "ANET",
-    "date": "2026-12-07",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "AVGO",
-    "date": "2026-12-07",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "CAT",
-    "date": "2026-12-07",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "ETN",
-    "date": "2026-12-07",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "INTC",
-    "date": "2026-12-07",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "LRCX",
-    "date": "2026-12-07",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "MU",
-    "date": "2026-12-07",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "NVDA",
-    "date": "2026-12-07",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "ORCL",
-    "date": "2026-12-07",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "TSLA",
-    "date": "2026-12-07",
-    "anomaly": "gap_down"
+    "symbol": "T",
+    "date": "2026-12-08",
+    "anomaly": "volatility_expansion_down"
   }
 ]
