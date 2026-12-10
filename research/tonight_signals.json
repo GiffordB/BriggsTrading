@@ -1,12 +1,12 @@
 [
   {
-    "symbol": "T",
-    "date": "2026-12-08",
-    "anomaly": "gap_down"
+    "symbol": "PNC",
+    "date": "2026-12-09",
+    "anomaly": "volume_spike"
   },
   {
-    "symbol": "T",
-    "date": "2026-12-08",
-    "anomaly": "volatility_expansion_down"
+    "symbol": "SNPS",
+    "date": "2026-12-09",
+    "anomaly": "volume_spike"
   }
 ]

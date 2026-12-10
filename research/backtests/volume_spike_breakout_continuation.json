@@ -11,34 +11,34 @@
     {
       "name": "costs",
       "passed": true,
-      "detail": "mean R at 2x costs (10bps/side) = 0.053 (2163 trades)"
+      "detail": "mean R at 2x costs (10bps/side) = 0.051 (2161 trades)"
     },
     {
       "name": "out_of_sample",
       "passed": true,
-      "detail": "train mean R=0.082 (1514 trades), test mean R=0.053 (649 trades)"
+      "detail": "train mean R=0.081 (1512 trades), test mean R=0.050 (649 trades)"
     },
     {
       "name": "robustness",
       "passed": true,
-      "detail": "154 symbols; 25/25 parameter combos (100%) positive (need >= 80%); worst combo stop=0.040 target=0.060: mean R=0.032"
+      "detail": "154 symbols; 25/25 parameter combos (100%) positive (need >= 80%); worst combo stop=0.040 target=0.060: mean R=0.031"
     },
     {
       "name": "luck_check",
       "passed": true,
-      "detail": "worst 1.667% of 1000 bootstrap resamples (5% / 3 strategies ever tested): mean R=0.025"
+      "detail": "worst 1.667% of 1000 bootstrap resamples (5% / 3 strategies ever tested): mean R=0.029"
     },
     {
       "name": "baseline",
       "passed": true,
-      "detail": "strategy mean R=0.073 vs random-entry mean R=0.005 (2163 trades); universe buy-hold mean return=88.8% over the same window (informational, not R-comparable)"
+      "detail": "strategy mean R=0.072 vs random-entry mean R=0.058 (2161 trades); universe buy-hold mean return=91.7% over the same window (informational, not R-comparable)"
     },
     {
       "name": "sample_size",
       "passed": true,
-      "detail": "2163 out-of-sample trades (need >= 50)"
+      "detail": "2161 out-of-sample trades (need >= 50)"
     }
   ],
-  "num_trades": 2163,
-  "mean_r": 0.07343262519853797
+  "num_trades": 2161,
+  "mean_r": 0.07200214880307626
 }
