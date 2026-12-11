@@ -1,12 +1,52 @@
 [
   {
-    "symbol": "PNC",
-    "date": "2026-12-09",
+    "symbol": "ADBE",
+    "date": "2026-12-10",
     "anomaly": "volume_spike"
   },
   {
-    "symbol": "SNPS",
-    "date": "2026-12-09",
-    "anomaly": "volume_spike"
+    "symbol": "ADBE",
+    "date": "2026-12-10",
+    "anomaly": "gap_down"
+  },
+  {
+    "symbol": "AFL",
+    "date": "2026-12-10",
+    "anomaly": "volatility_expansion_down"
+  },
+  {
+    "symbol": "AMAT",
+    "date": "2026-12-10",
+    "anomaly": "gap_down"
+  },
+  {
+    "symbol": "CAT",
+    "date": "2026-12-10",
+    "anomaly": "gap_down"
+  },
+  {
+    "symbol": "INTC",
+    "date": "2026-12-10",
+    "anomaly": "gap_down"
+  },
+  {
+    "symbol": "LRCX",
+    "date": "2026-12-10",
+    "anomaly": "gap_down"
+  },
+  {
+    "symbol": "MET",
+    "date": "2026-12-10",
+    "anomaly": "volatility_expansion_down"
+  },
+  {
+    "symbol": "QCOM",
+    "date": "2026-12-10",
+    "anomaly": "gap_down"
+  },
+  {
+    "symbol": "TGT",
+    "date": "2026-12-10",
+    "anomaly": "gap_down"
   }
 ]

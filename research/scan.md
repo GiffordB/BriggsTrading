@@ -1,3 +1,11 @@
-# Scan -- 2 anomalies found tonight
-- PNC: volume_spike on 2026-12-09
-- SNPS: volume_spike on 2026-12-09
+# Scan -- 10 anomalies found tonight
+- ADBE: volume_spike on 2026-12-10
+- ADBE: gap_down on 2026-12-10
+- AFL: volatility_expansion_down on 2026-12-10
+- AMAT: gap_down on 2026-12-10
+- CAT: gap_down on 2026-12-10
+- INTC: gap_down on 2026-12-10
+- LRCX: gap_down on 2026-12-10
+- MET: volatility_expansion_down on 2026-12-10
+- QCOM: gap_down on 2026-12-10
+- TGT: gap_down on 2026-12-10
