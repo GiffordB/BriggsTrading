@@ -1,11 +1,10 @@
-# Scan -- 10 anomalies found tonight
-- ADBE: volume_spike on 2026-12-10
-- ADBE: gap_down on 2026-12-10
-- AFL: volatility_expansion_down on 2026-12-10
-- AMAT: gap_down on 2026-12-10
-- CAT: gap_down on 2026-12-10
-- INTC: gap_down on 2026-12-10
-- LRCX: gap_down on 2026-12-10
-- MET: volatility_expansion_down on 2026-12-10
-- QCOM: gap_down on 2026-12-10
-- TGT: gap_down on 2026-12-10
+# Scan -- 9 anomalies found tonight
+- COP: gap_down on 2026-12-11
+- CVX: gap_down on 2026-12-11
+- EOG: gap_down on 2026-12-11
+- OXY: gap_down on 2026-12-11
+- PSX: gap_down on 2026-12-11
+- SHOP: volume_spike on 2026-12-11
+- SLB: gap_down on 2026-12-11
+- SRE: volatility_expansion_down on 2026-12-11
+- XOM: gap_down on 2026-12-11
