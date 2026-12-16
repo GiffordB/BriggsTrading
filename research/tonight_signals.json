@@ -1,1 +1,7 @@
-[]
+[
+  {
+    "symbol": "PFE",
+    "date": "2026-12-15",
+    "anomaly": "volume_spike"
+  }
+]
