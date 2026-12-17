@@ -17,3 +17,15 @@
 - Stop: 4.0%, Target: 6.0%, max hold: 5d
 - Reason: A daily range more than 2.5x the recent 20-day average range, on a down day, often marks the start of a liquidation cascade or a genuine regime shift (bad earnings, guidance cut) rather than a one-day shock that's immediately over -- these tend to see follow-through selling over the next few sessions.
 - Losing side: Dip-buyers who step in on day one assuming the worst is already priced in are the losing side when the selling continues; they're catching a falling knife too early.
+
+## new_52w_high_momentum (long)
+- Trigger: new_52w_high
+- Stop: 5.0%, Target: 9.0%, max hold: 10d
+- Reason: A stock closing above its own prior 252-session high has cleared every seller who was waiting to get out at the old high -- with that overhead supply gone, the well-documented 52-week-high momentum effect (George & Hwang 2004) shows these breakouts tend to keep running over the following weeks rather than reverse.
+- Losing side: Traders anchored to the old 52-week high as a resistance level sell into the breakout expecting an immediate rejection, and profit-takers from the prior range exit too early -- both are on the wrong side when the breakout actually continues.
+
+## new_52w_low_breakdown (short)
+- Trigger: new_52w_low
+- Stop: 5.0%, Target: 8.0%, max hold: 10d
+- Reason: A stock closing below its own prior 252-session low has broken every support level long-term holders were anchored to -- forced and discretionary selling (stop-losses, index/fund rebalancing away from new lows) tends to continue for sessions after the break, the same momentum-continuation mechanism as a new high, mirrored to the downside.
+- Losing side: Bargain hunters who buy the new low assuming it marks a bottom, and longer-term holders refusing to sell at a fresh low out of anchoring to their own cost basis, are the losing side when the breakdown continues rather than immediately reversing.

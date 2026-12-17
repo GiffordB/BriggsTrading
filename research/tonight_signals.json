@@ -1,12 +1,1 @@
-[
-  {
-    "symbol": "NOC",
-    "date": "2026-12-16",
-    "anomaly": "volume_spike"
-  },
-  {
-    "symbol": "NOC",
-    "date": "2026-12-16",
-    "anomaly": "volatility_expansion_down"
-  }
-]
+[]
