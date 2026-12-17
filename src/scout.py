@@ -14,6 +14,8 @@ ANOMALY_COLUMNS = [
     "volume_spike",
     "gap_down",
     "volatility_expansion_down",
+    "new_52w_high",
+    "new_52w_low",
 ]
 
 
@@ -39,6 +41,15 @@ def compute_signals(df: pd.DataFrame) -> pd.DataFrame:
     out["volatility_expansion_down"] = (
         (out["daily_range_pct"] > 2.5 * out["range_avg_20"]) & out["down_day"]
     )
+
+    # Prior-252-session high/low, shifted so today's own close never counts
+    # toward its own baseline -- "new" means exceeding what was already on
+    # the books before today, same pattern as avg_volume_20/range_avg_20.
+    out["rolling_high_252"] = out["close"].shift(1).rolling(252).max()
+    out["new_52w_high"] = out["close"] > out["rolling_high_252"]
+
+    out["rolling_low_252"] = out["close"].shift(1).rolling(252).min()
+    out["new_52w_low"] = out["close"] < out["rolling_low_252"]
 
     return out
 
