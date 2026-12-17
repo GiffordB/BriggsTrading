@@ -124,4 +124,50 @@ CANDIDATE_STRATEGIES: list[StrategyDef] = [
             "breakdown continues rather than immediately reversing."
         ),
     ),
+    StrategyDef(
+        name="down_streak_reversal",
+        anomaly_column="down_streak_3",
+        direction="long",
+        stop_pct=0.04,
+        target_pct=0.06,
+        max_holding_days=5,
+        reason=(
+            "Three or more consecutive down closes with no single anomalous "
+            "event behind them (no volume spike, no outsized gap) typically "
+            "reflects gradual, uninformed selling drift rather than a real "
+            "repricing -- this grinding-decline pattern is the classic "
+            "short-horizon contrarian effect (Lehmann 1990, Jegadeesh 1990) "
+            "and has historically partially reverted within days."
+        ),
+        losing_side=(
+            "Trend-followers who keep adding to short positions purely "
+            "because the stock has been falling several days running, and "
+            "momentum chasers shorting the streak itself rather than any new "
+            "information, are on the other side when the streak snaps back."
+        ),
+    ),
+    StrategyDef(
+        name="mean_reversion_extreme",
+        anomaly_column="mean_reversion_extreme",
+        direction="long",
+        stop_pct=0.04,
+        target_pct=0.07,
+        max_holding_days=5,
+        reason=(
+            "A close more than 2.5 standard deviations below its own trailing "
+            "20-day average is a statistically rare dislocation from a name's "
+            "recent range -- absent a separate triggering catalyst (no "
+            "volume spike or large gap, which are their own distinct "
+            "strategies), this kind of extreme has historically been "
+            "followed by a partial reversion toward the mean over the next "
+            "few sessions."
+        ),
+        losing_side=(
+            "Systematic and forced sellers (stop-loss cascades, index "
+            "rebalancing flows unrelated to any company-specific news) who "
+            "push price to a statistical extreme without a genuine repricing "
+            "catalyst are the losing side when price reverts back toward its "
+            "recent average."
+        ),
+    ),
 ]

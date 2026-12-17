@@ -16,6 +16,8 @@ ANOMALY_COLUMNS = [
     "volatility_expansion_down",
     "new_52w_high",
     "new_52w_low",
+    "down_streak_3",
+    "mean_reversion_extreme",
 ]
 
 
@@ -50,6 +52,25 @@ def compute_signals(df: pd.DataFrame) -> pd.DataFrame:
 
     out["rolling_low_252"] = out["close"].shift(1).rolling(252).min()
     out["new_52w_low"] = out["close"] < out["rolling_low_252"]
+
+    # Consecutive down-day count ending today (inclusive) -- resets to 0 on
+    # any up day, counts up on each down day. Only ever looks at today's and
+    # past down_day values, so it's no-lookahead by construction. (Grouping
+    # by cumcount() of the whole group off by one here -- the up-day that
+    # resets the streak occupies position 0 in its own group, so the first
+    # real down day after it would read 2, not 1. Summing down_day within
+    # each reset-bounded group avoids that: the reset row contributes 0.)
+    down_int = out["down_day"].astype(int)
+    out["down_streak"] = down_int.groupby((down_int == 0).cumsum()).cumsum()
+    out["down_streak_3"] = out["down_streak"] >= 3
+
+    # Z-score of today's close vs. the trailing 20-day mean/std, both
+    # shifted so today's own close never counts toward its own baseline --
+    # same pattern as avg_volume_20/range_avg_20 above.
+    out["ma_20"] = out["close"].shift(1).rolling(20).mean()
+    out["std_20"] = out["close"].shift(1).rolling(20).std()
+    out["z_score"] = (out["close"] - out["ma_20"]) / out["std_20"]
+    out["mean_reversion_extreme"] = out["z_score"] < -2.5
 
     return out
 
