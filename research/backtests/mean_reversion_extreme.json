@@ -1,0 +1,44 @@
+{
+  "strategy_name": "mean_reversion_extreme",
+  "passed_all": true,
+  "score": 7.0,
+  "gates": [
+    {
+      "name": "reason",
+      "passed": true,
+      "detail": "reason=375 chars, losing_side=262 chars (need >= 60 each)"
+    },
+    {
+      "name": "costs",
+      "passed": true,
+      "detail": "mean R at 2x costs (10bps/side) = 0.028 (4491 trades)"
+    },
+    {
+      "name": "out_of_sample",
+      "passed": true,
+      "detail": "train mean R=0.058 (3136 trades), test mean R=0.037 (1344 trades)"
+    },
+    {
+      "name": "robustness",
+      "passed": true,
+      "detail": "154 symbols; 25/25 parameter combos (100%) positive (need >= 80%); worst combo stop=0.048 target=0.042: mean R=0.072"
+    },
+    {
+      "name": "luck_check",
+      "passed": true,
+      "detail": "worst 0.714% of 1400 bootstrap resamples (5% / 7 strategies ever tested): mean R=0.019"
+    },
+    {
+      "name": "baseline",
+      "passed": true,
+      "detail": "strategy mean R=0.052 vs random-entry mean R=0.021 (4480 trades); universe buy-hold mean return=85.5% over the same window (informational, not R-comparable)"
+    },
+    {
+      "name": "sample_size",
+      "passed": true,
+      "detail": "4480 out-of-sample trades (need >= 50)"
+    }
+  ],
+  "num_trades": 4480,
+  "mean_r": 0.05192213366001023
+}

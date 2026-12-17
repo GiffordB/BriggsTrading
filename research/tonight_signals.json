@@ -1,1 +1,112 @@
-[]
+[
+  {
+    "symbol": "CL",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "CL",
+    "date": "2026-12-17",
+    "anomaly": "mean_reversion_extreme"
+  },
+  {
+    "symbol": "CMCSA",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "CME",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "CMG",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "DIS",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "EL",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "GIS",
+    "date": "2026-12-17",
+    "anomaly": "new_52w_low"
+  },
+  {
+    "symbol": "GIS",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "HD",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "ICE",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "JNJ",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "KHC",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "KO",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "LLY",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "LOW",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "MCD",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "MMC",
+    "date": "2026-01-13",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "NOC",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "PFE",
+    "date": "2026-12-17",
+    "anomaly": "mean_reversion_extreme"
+  },
+  {
+    "symbol": "WMT",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "YUM",
+    "date": "2026-12-17",
+    "anomaly": "down_streak_3"
+  }
+]

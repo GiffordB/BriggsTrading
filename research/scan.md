@@ -1,1 +1,23 @@
-# Scan -- 0 anomalies found tonight
+# Scan -- 22 anomalies found tonight
+- CL: down_streak_3 on 2026-12-17
+- CL: mean_reversion_extreme on 2026-12-17
+- CMCSA: down_streak_3 on 2026-12-17
+- CME: down_streak_3 on 2026-12-17
+- CMG: down_streak_3 on 2026-12-17
+- DIS: down_streak_3 on 2026-12-17
+- EL: down_streak_3 on 2026-12-17
+- GIS: new_52w_low on 2026-12-17
+- GIS: down_streak_3 on 2026-12-17
+- HD: down_streak_3 on 2026-12-17
+- ICE: down_streak_3 on 2026-12-17
+- JNJ: down_streak_3 on 2026-12-17
+- KHC: down_streak_3 on 2026-12-17
+- KO: down_streak_3 on 2026-12-17
+- LLY: down_streak_3 on 2026-12-17
+- LOW: down_streak_3 on 2026-12-17
+- MCD: down_streak_3 on 2026-12-17
+- MMC: down_streak_3 on 2026-01-13
+- NOC: down_streak_3 on 2026-12-17
+- PFE: mean_reversion_extreme on 2026-12-17
+- WMT: down_streak_3 on 2026-12-17
+- YUM: down_streak_3 on 2026-12-17
