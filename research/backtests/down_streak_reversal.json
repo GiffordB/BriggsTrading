@@ -16,7 +16,7 @@
     {
       "name": "out_of_sample",
       "passed": true,
-      "detail": "train mean R=0.038 (9109 trades), test mean R=0.040 (3904 trades)"
+      "detail": "train mean R=0.038 (9109 trades), test mean R=0.042 (3904 trades)"
     },
     {
       "name": "robustness",
@@ -31,7 +31,7 @@
     {
       "name": "baseline",
       "passed": true,
-      "detail": "strategy mean R=0.038 vs random-entry mean R=0.025 (13013 trades); universe buy-hold mean return=85.5% over the same window (informational, not R-comparable)"
+      "detail": "strategy mean R=0.039 vs random-entry mean R=0.036 (13013 trades); universe buy-hold mean return=86.7% over the same window (informational, not R-comparable)"
     },
     {
       "name": "sample_size",
@@ -40,5 +40,5 @@
     }
   ],
   "num_trades": 13013,
-  "mean_r": 0.038406668614695244
+  "mean_r": 0.03903307991608245
 }

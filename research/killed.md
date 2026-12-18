@@ -14,4 +14,4 @@
 
 ## new_52w_low_breakdown
 - Killed by: **costs**
-- mean R at 2x costs (10bps/side) = -0.166 (1321 trades)
+- mean R at 2x costs (10bps/side) = -0.167 (1321 trades)
