@@ -2,7 +2,7 @@
 
 ## gap_down_mean_reversion
 - Killed by: **costs**
-- mean R at 2x costs (10bps/side) = -0.039 (2603 trades)
+- mean R at 2x costs (10bps/side) = -0.040 (2593 trades)
 
 ## volatility_expansion_short_continuation
 - Killed by: **costs**
@@ -10,8 +10,8 @@
 
 ## new_52w_high_momentum
 - Killed by: **costs**
-- mean R at 2x costs (10bps/side) = -0.069 (2645 trades)
+- mean R at 2x costs (10bps/side) = -0.068 (2646 trades)
 
 ## new_52w_low_breakdown
 - Killed by: **costs**
-- mean R at 2x costs (10bps/side) = -0.167 (1321 trades)
+- mean R at 2x costs (10bps/side) = -0.169 (1321 trades)

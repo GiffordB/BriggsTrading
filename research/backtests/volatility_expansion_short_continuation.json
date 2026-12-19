@@ -16,7 +16,7 @@
     {
       "name": "out_of_sample",
       "passed": false,
-      "detail": "train mean R=-0.102 (1267 trades), test mean R=-0.175 (543 trades)"
+      "detail": "train mean R=-0.102 (1267 trades), test mean R=-0.176 (543 trades)"
     },
     {
       "name": "robustness",
@@ -26,12 +26,12 @@
     {
       "name": "luck_check",
       "passed": false,
-      "detail": "worst 0.714% of 1400 bootstrap resamples (5% / 7 strategies ever tested): mean R=-0.177"
+      "detail": "worst 0.714% of 1400 bootstrap resamples (5% / 7 strategies ever tested): mean R=-0.175"
     },
     {
       "name": "baseline",
       "passed": false,
-      "detail": "strategy mean R=-0.124 vs random-entry mean R=-0.061 (1810 trades); universe buy-hold mean return=86.7% over the same window (informational, not R-comparable)"
+      "detail": "strategy mean R=-0.124 vs random-entry mean R=-0.078 (1810 trades); universe buy-hold mean return=89.6% over the same window (informational, not R-comparable)"
     },
     {
       "name": "sample_size",
@@ -40,5 +40,5 @@
     }
   ],
   "num_trades": 1810,
-  "mean_r": -0.12403785241754244
+  "mean_r": -0.12427212984015884
 }

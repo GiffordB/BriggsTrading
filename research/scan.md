@@ -1,13 +1,13 @@
 # Scan -- 12 anomalies found tonight
-- AMT: new_52w_high on 2026-12-17
-- ANET: new_52w_high on 2026-12-17
-- CMCSA: down_streak_3 on 2026-12-17
-- CME: down_streak_3 on 2026-12-17
-- CMG: down_streak_3 on 2026-12-17
-- EL: down_streak_3 on 2026-12-17
-- JNJ: down_streak_3 on 2026-12-17
-- KO: down_streak_3 on 2026-12-17
-- LLY: down_streak_3 on 2026-12-17
+- AMT: new_52w_high on 2026-12-18
+- ANET: new_52w_high on 2026-12-18
+- CSCO: new_52w_high on 2026-12-18
+- GIS: new_52w_low on 2026-12-18
+- LLY: down_streak_3 on 2026-12-18
 - MMC: down_streak_3 on 2026-01-13
-- UNP: volume_spike on 2026-12-17
-- YUM: down_streak_3 on 2026-12-17
+- MU: gap_down on 2026-12-18
+- NKE: new_52w_low on 2026-12-18
+- NKE: mean_reversion_extreme on 2026-12-18
+- PANW: new_52w_high on 2026-12-18
+- SHOP: down_streak_3 on 2026-12-18
+- SYK: down_streak_3 on 2026-12-18
