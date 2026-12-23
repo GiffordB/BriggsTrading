@@ -1,9 +1,22 @@
-# Scan -- 8 anomalies found tonight
-- AMT: new_52w_high on 2026-12-21
-- ANET: new_52w_high on 2026-12-21
-- CSCO: new_52w_high on 2026-12-21
-- LLY: down_streak_3 on 2026-12-21
-- MDT: down_streak_3 on 2026-12-21
+# Scan -- 21 anomalies found tonight
+- AMAT: gap_down on 2026-12-22
+- AMD: gap_down on 2026-12-22
+- AMT: new_52w_high on 2026-12-22
+- ANET: gap_down on 2026-12-22
+- AVGO: gap_down on 2026-12-22
+- CDNS: gap_down on 2026-12-22
+- CDNS: volatility_expansion_down on 2026-12-22
+- CDNS: mean_reversion_extreme on 2026-12-22
+- CRM: down_streak_3 on 2026-12-22
+- INTC: gap_down on 2026-12-22
+- KLAC: gap_down on 2026-12-22
+- LRCX: gap_down on 2026-12-22
+- LRCX: down_streak_3 on 2026-12-22
 - MMC: down_streak_3 on 2026-01-13
-- PANW: new_52w_high on 2026-12-21
-- TMO: new_52w_high on 2026-12-21
+- MU: gap_down on 2026-12-22
+- MU: down_streak_3 on 2026-12-22
+- NVDA: gap_down on 2026-12-22
+- PANW: new_52w_high on 2026-12-22
+- SNPS: volatility_expansion_down on 2026-12-22
+- TXN: gap_down on 2026-12-22
+- VRTX: down_streak_3 on 2026-12-22
