@@ -1,68 +1,23 @@
 [
   {
-    "symbol": "AMAT",
-    "date": "2026-12-22",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "AMD",
-    "date": "2026-12-22",
-    "anomaly": "gap_down"
-  },
-  {
     "symbol": "AMT",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "anomaly": "new_52w_high"
   },
   {
     "symbol": "ANET",
-    "date": "2026-12-22",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "AVGO",
-    "date": "2026-12-22",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "CDNS",
-    "date": "2026-12-22",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "CDNS",
-    "date": "2026-12-22",
-    "anomaly": "volatility_expansion_down"
-  },
-  {
-    "symbol": "CDNS",
-    "date": "2026-12-22",
-    "anomaly": "mean_reversion_extreme"
+    "date": "2026-12-23",
+    "anomaly": "new_52w_high"
   },
   {
     "symbol": "CRM",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "anomaly": "down_streak_3"
   },
   {
-    "symbol": "INTC",
-    "date": "2026-12-22",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "KLAC",
-    "date": "2026-12-22",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "LRCX",
-    "date": "2026-12-22",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "LRCX",
-    "date": "2026-12-22",
-    "anomaly": "down_streak_3"
+    "symbol": "DIS",
+    "date": "2026-12-23",
+    "anomaly": "new_52w_high"
   },
   {
     "symbol": "MMC",
@@ -71,37 +26,17 @@
   },
   {
     "symbol": "MU",
-    "date": "2026-12-22",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "MU",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "anomaly": "down_streak_3"
-  },
-  {
-    "symbol": "NVDA",
-    "date": "2026-12-22",
-    "anomaly": "gap_down"
   },
   {
     "symbol": "PANW",
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "anomaly": "new_52w_high"
   },
   {
-    "symbol": "SNPS",
-    "date": "2026-12-22",
-    "anomaly": "volatility_expansion_down"
-  },
-  {
-    "symbol": "TXN",
-    "date": "2026-12-22",
-    "anomaly": "gap_down"
-  },
-  {
-    "symbol": "VRTX",
-    "date": "2026-12-22",
-    "anomaly": "down_streak_3"
+    "symbol": "V",
+    "date": "2026-12-23",
+    "anomaly": "new_52w_high"
   }
 ]
