@@ -1,9 +1,12 @@
-# Scan -- 8 anomalies found tonight
-- AMT: new_52w_high on 2026-12-23
-- ANET: new_52w_high on 2026-12-23
-- CRM: down_streak_3 on 2026-12-23
-- DIS: new_52w_high on 2026-12-23
+# Scan -- 11 anomalies found tonight
+- AMT: new_52w_high on 2026-12-24
+- ANET: new_52w_high on 2026-12-24
+- CSCO: new_52w_high on 2026-12-24
+- DIS: new_52w_high on 2026-12-24
+- MA: new_52w_high on 2026-12-24
 - MMC: down_streak_3 on 2026-01-13
-- MU: down_streak_3 on 2026-12-23
-- PANW: new_52w_high on 2026-12-23
-- V: new_52w_high on 2026-12-23
+- MU: down_streak_3 on 2026-12-24
+- PANW: new_52w_high on 2026-12-24
+- SHOP: new_52w_high on 2026-12-24
+- TMO: new_52w_high on 2026-12-24
+- V: new_52w_high on 2026-12-24

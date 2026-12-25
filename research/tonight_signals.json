@@ -1,22 +1,27 @@
 [
   {
     "symbol": "AMT",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "anomaly": "new_52w_high"
   },
   {
     "symbol": "ANET",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "anomaly": "new_52w_high"
   },
   {
-    "symbol": "CRM",
-    "date": "2026-12-23",
-    "anomaly": "down_streak_3"
+    "symbol": "CSCO",
+    "date": "2026-12-24",
+    "anomaly": "new_52w_high"
   },
   {
     "symbol": "DIS",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
+    "anomaly": "new_52w_high"
+  },
+  {
+    "symbol": "MA",
+    "date": "2026-12-24",
     "anomaly": "new_52w_high"
   },
   {
@@ -26,17 +31,27 @@
   },
   {
     "symbol": "MU",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "PANW",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
+    "anomaly": "new_52w_high"
+  },
+  {
+    "symbol": "SHOP",
+    "date": "2026-12-24",
+    "anomaly": "new_52w_high"
+  },
+  {
+    "symbol": "TMO",
+    "date": "2026-12-24",
     "anomaly": "new_52w_high"
   },
   {
     "symbol": "V",
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "anomaly": "new_52w_high"
   }
 ]
