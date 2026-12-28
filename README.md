@@ -26,7 +26,10 @@ Skeptic: 7 gates must all pass --> Risk guard (daily loss/drawdown/exposure)
 Rank: score 0-10, shortlist  -->   Submit bracket paper orders via Alpaca
 ```
 
-- `src/universe.py` -- the fixed ~150-name liquid US stock universe.
+- `src/universe.py` -- the fixed ~216-name US stock universe: a ~154-name
+  large-cap tier plus a ~62-name mid/small-cap tier added once three
+  independent anomaly types all landed at the same thin edge on large-caps
+  alone (see "Known limitations" below).
 - `src/scout.py` -- anomaly detectors (volume spike, gap down, volatility
   expansion), computed with no lookahead.
 - `src/ideas.py` -- each anomaly's exact, mechanical strategy definition
@@ -139,7 +142,7 @@ open) happen at very different times of day:
   aren't lost if the runner is recycled.
 
 Both need `contents: write` permission (already set) to commit their output
-back to the repo. Given a full 5-year backtest across ~150 symbols runs
+back to the repo. Given a full 6-year backtest across ~216 symbols runs
 nightly, check your Actions usage if this repo is private -- a public repo
 gets unlimited free minutes.
 
@@ -187,10 +190,16 @@ disabled.
 
 ## Known limitations / scope this version deliberately cut
 
-- **Universe is fixed, not "the whole market."** ~150 liquid large-caps,
-  by design -- see `playbook.md`. Expanding it is a deliberate future
-  change, not something the pipeline does on its own.
-- **Only 3 candidate strategies exist so far** (`src/ideas.py`). The
+- **Universe is fixed, not "the whole market."** ~216 names (a ~154 large-cap
+  tier plus a ~62-name mid/small-cap tier, added once three independent
+  anomaly types all showed the same thin edge on large-caps alone -- see
+  `src/universe.py`), by design -- see `playbook.md`. Growing it further is
+  a deliberate decision, not something the pipeline does on its own.
+- **7 candidate strategies exist so far** (`src/ideas.py`): 3 from the
+  original build, 4 added since once idea supply (not risk sizing) turned
+  out to be the real bottleneck on trade frequency. Only 3 have ever passed
+  all 7 gates, and all 3 land at the same ~7.0/10 score -- real, modest,
+  cost-surviving edges, consistently short of the 8.0 shortlist bar. The
   pipeline is built to test many more as they're added -- this is meant to
   be a living, growing set of ideas, most of which should keep dying in the
   Skeptic.

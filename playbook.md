@@ -7,10 +7,14 @@ the bar.
 
 ## What we trade
 - **Markets:** US equities only, via Alpaca (paper account). No crypto, no options.
-- **Universe:** a fixed list of ~150 liquid, large-cap US stocks (`src/universe.py`).
-  Not the literal "whole market" -- names outside this list are never scanned, which
-  keeps data volume and backtest time bounded. Revisit the list only deliberately,
-  not as a reaction to one bad week.
+- **Universe:** a fixed list of ~216 US stocks (`src/universe.py`): a ~154-name
+  large-cap tier plus a ~62-name mid/small-cap tier, added 2026-12-28 once three
+  independent anomaly types all landed at the same thin edge (~0.04-0.07 mean R)
+  on the large-cap tier alone -- consistent with large, heavily-covered names
+  being the most efficiently priced part of the market. Not the literal "whole
+  market" -- names outside this list are never scanned, which keeps data volume
+  and backtest time bounded. Revisit the list only deliberately, not as a
+  reaction to one bad week.
 - **Timeframe:** swing trades. Entries and exits on daily bars, typical holding period
   days to a couple of weeks. No intraday/scalping.
 - **Setups per morning:** 1-2 new entries max, whatever the shortlist says -- never more,
