@@ -1,10 +1,15 @@
-# Scan -- 11 anomalies found tonight
+# Scan -- 16 anomalies found tonight
 - AMT: new_52w_high on 2026-12-24
 - ANET: new_52w_high on 2026-12-24
+- CHWY: down_streak_3 on 2026-12-24
+- CMA: volume_spike on 2026-01-30
 - CSCO: new_52w_high on 2026-12-24
+- CTRA: gap_down on 2026-05-06
 - DIS: new_52w_high on 2026-12-24
+- FIVE: new_52w_low on 2026-12-24
 - MA: new_52w_high on 2026-12-24
 - MMC: down_streak_3 on 2026-01-13
+- MRO: volume_spike on 2024-11-21
 - MU: down_streak_3 on 2026-12-24
 - PANW: new_52w_high on 2026-12-24
 - SHOP: new_52w_high on 2026-12-24

@@ -10,14 +10,34 @@
     "anomaly": "new_52w_high"
   },
   {
+    "symbol": "CHWY",
+    "date": "2026-12-24",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "CMA",
+    "date": "2026-01-30",
+    "anomaly": "volume_spike"
+  },
+  {
     "symbol": "CSCO",
     "date": "2026-12-24",
     "anomaly": "new_52w_high"
   },
   {
+    "symbol": "CTRA",
+    "date": "2026-05-06",
+    "anomaly": "gap_down"
+  },
+  {
     "symbol": "DIS",
     "date": "2026-12-24",
     "anomaly": "new_52w_high"
+  },
+  {
+    "symbol": "FIVE",
+    "date": "2026-12-24",
+    "anomaly": "new_52w_low"
   },
   {
     "symbol": "MA",
@@ -28,6 +48,11 @@
     "symbol": "MMC",
     "date": "2026-01-13",
     "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "MRO",
+    "date": "2024-11-21",
+    "anomaly": "volume_spike"
   },
   {
     "symbol": "MU",
