@@ -20,6 +20,7 @@ ANOMALY_COLUMNS = [
     "mean_reversion_extreme",
     "volume_confirmed_gap_down",
     "streak_and_extreme",
+    "dip_in_uptrend",
 ]
 
 
@@ -80,6 +81,15 @@ def compute_signals(df: pd.DataFrame) -> pd.DataFrame:
     # lookahead by construction, so ANDing them stays no-lookahead too.
     out["volume_confirmed_gap_down"] = out["gap_down"] & out["volume_spike"]
     out["streak_and_extreme"] = out["down_streak_3"] & out["mean_reversion_extreme"]
+
+    # Trend/regime filter: a structurally different lever from a pure
+    # confirmation AND -- gates an existing reversion trigger by the
+    # longer-term trend context instead of combining two anomalies of the
+    # same kind. 200-day MA shifted so today's close never counts toward
+    # its own baseline, same pattern as every other baseline above.
+    out["ma_200"] = out["close"].shift(1).rolling(200).mean()
+    out["above_200ma"] = out["close"] > out["ma_200"]
+    out["dip_in_uptrend"] = out["mean_reversion_extreme"] & out["above_200ma"]
 
     return out
 

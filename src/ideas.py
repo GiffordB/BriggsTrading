@@ -216,4 +216,28 @@ CANDIDATE_STRATEGIES: list[StrategyDef] = [
             "more exhausted seller base, are on the losing side of the bounce."
         ),
     ),
+    StrategyDef(
+        name="dip_in_uptrend_reversal",
+        anomaly_column="dip_in_uptrend",
+        direction="long",
+        stop_pct=0.04,
+        target_pct=0.08,
+        max_holding_days=7,
+        reason=(
+            "A statistical-extreme dip (mean_reversion_extreme) that happens "
+            "while the stock is still above its own prior 200-day average is "
+            "a pullback inside an intact longer-term uptrend, not a name in "
+            "a structural decline -- a regime filter on an existing trigger "
+            "rather than another anomaly ANDed on top, betting that dips "
+            "bought with the longer trend behind them revert more reliably "
+            "than the same statistical dip bought indiscriminately."
+        ),
+        losing_side=(
+            "Traders who treat every statistical extreme the same regardless "
+            "of the longer-term trend context, buying dips in names already "
+            "in a structural downtrend just as readily as ones still in an "
+            "uptrend, are on the losing side when the no-filter version's "
+            "downtrend dips keep falling while this filtered version's don't."
+        ),
+    ),
 ]
