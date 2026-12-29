@@ -10,8 +10,8 @@
 
 ## new_52w_high_momentum
 - Killed by: **costs**
-- mean R at 2x costs (10bps/side) = -0.061 (3488 trades)
+- mean R at 2x costs (10bps/side) = -0.061 (3490 trades)
 
 ## new_52w_low_breakdown
 - Killed by: **costs**
-- mean R at 2x costs (10bps/side) = -0.175 (2125 trades)
+- mean R at 2x costs (10bps/side) = -0.174 (2125 trades)

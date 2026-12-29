@@ -7,7 +7,7 @@ Generated from 7 candidate ideas.
 
 ## down_streak_reversal -- score 7.0/10
 - Evidence: 3.0/4, Fit: 3.0/3, Trade quality: 1.0/3
-- 18704 out-of-sample trades, mean R = 0.037
+- 18705 out-of-sample trades, mean R = 0.037
 
 ## mean_reversion_extreme -- score 7.0/10
 - Evidence: 3.0/4, Fit: 3.0/3, Trade quality: 1.0/3
