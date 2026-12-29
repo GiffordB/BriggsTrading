@@ -1,9 +1,12 @@
 {
+  "dip_in_uptrend_reversal": "2026-12-29",
   "down_streak_reversal": "2026-12-17",
   "gap_down_mean_reversion": "2026-12-01",
   "mean_reversion_extreme": "2026-12-17",
   "new_52w_high_momentum": "2026-12-17",
   "new_52w_low_breakdown": "2026-12-17",
+  "streak_and_extreme_reversal": "2026-12-29",
   "volatility_expansion_short_continuation": "2026-12-01",
+  "volume_confirmed_gap_down_continuation": "2026-12-29",
   "volume_spike_breakout_continuation": "2026-12-01"
 }

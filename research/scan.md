@@ -1,13 +1,19 @@
-# Scan -- 12 anomalies found tonight
-- AMT: new_52w_high on 2026-12-28
-- ANET: new_52w_high on 2026-12-28
-- CHWY: down_streak_3 on 2026-12-28
+# Scan -- 18 anomalies found tonight
+- CHWY: down_streak_3 on 2026-12-29
 - CMA: volume_spike on 2026-01-30
+- CSCO: new_52w_high on 2026-12-29
 - CTRA: gap_down on 2026-05-06
-- ETSY: down_streak_3 on 2026-12-28
-- FIVE: new_52w_low on 2026-12-28
+- EL: down_streak_3 on 2026-12-29
+- FIVE: new_52w_low on 2026-12-29
+- FIVE: down_streak_3 on 2026-12-29
 - MMC: down_streak_3 on 2026-01-13
+- MOS: down_streak_3 on 2026-12-29
 - MRO: volume_spike on 2024-11-21
-- MU: gap_down on 2026-12-28
-- MU: down_streak_3 on 2026-12-28
-- RH: new_52w_low on 2026-12-28
+- MU: down_streak_3 on 2026-12-29
+- NBIX: down_streak_3 on 2026-12-29
+- OKTA: new_52w_high on 2026-12-29
+- PANW: new_52w_high on 2026-12-29
+- RH: new_52w_low on 2026-12-29
+- TMO: new_52w_high on 2026-12-29
+- TSLA: down_streak_3 on 2026-12-29
+- WSM: down_streak_3 on 2026-12-29

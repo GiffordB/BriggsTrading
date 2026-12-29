@@ -1,0 +1,44 @@
+{
+  "strategy_name": "streak_and_extreme_reversal",
+  "passed_all": false,
+  "score": null,
+  "gates": [
+    {
+      "name": "reason",
+      "passed": true,
+      "detail": "reason=421 chars, losing_side=307 chars (need >= 60 each)"
+    },
+    {
+      "name": "costs",
+      "passed": false,
+      "detail": "mean R at 2x each symbol's own tier cost = -0.022 (4051 trades)"
+    },
+    {
+      "name": "out_of_sample",
+      "passed": true,
+      "detail": "train mean R=0.014 (2830 trades), test mean R=0.030 (1214 trades)"
+    },
+    {
+      "name": "robustness",
+      "passed": true,
+      "detail": "216 symbols; 25/25 parameter combos (100%) positive (need >= 80%); worst combo stop=0.024 target=0.042: mean R=0.054"
+    },
+    {
+      "name": "luck_check",
+      "passed": false,
+      "detail": "worst 0.500% of 2000 bootstrap resamples (5% / 10 strategies ever tested): mean R=-0.022"
+    },
+    {
+      "name": "baseline",
+      "passed": false,
+      "detail": "strategy mean R=0.019 vs random-entry mean R=0.025 (4044 trades); universe buy-hold mean return=80.3% over the same window (informational, not R-comparable)"
+    },
+    {
+      "name": "sample_size",
+      "passed": true,
+      "detail": "4044 out-of-sample trades (need >= 50)"
+    }
+  ],
+  "num_trades": 4044,
+  "mean_r": 0.018600310943243378
+}

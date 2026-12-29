@@ -1,17 +1,41 @@
 # Killed ideas
 
+## volume_spike_breakout_continuation
+- Killed by: **luck_check**
+- worst 0.500% of 2000 bootstrap resamples (5% / 10 strategies ever tested): mean R=-0.009
+
 ## gap_down_mean_reversion
 - Killed by: **costs**
-- mean R at 2x costs (10bps/side) = -0.029 (4570 trades)
+- mean R at 2x each symbol's own tier cost = -0.074 (4577 trades)
 
 ## volatility_expansion_short_continuation
 - Killed by: **costs**
-- mean R at 2x costs (10bps/side) = -0.140 (2515 trades)
+- mean R at 2x each symbol's own tier cost = -0.171 (2513 trades)
 
 ## new_52w_high_momentum
 - Killed by: **costs**
-- mean R at 2x costs (10bps/side) = -0.061 (3490 trades)
+- mean R at 2x each symbol's own tier cost = -0.080 (3480 trades)
 
 ## new_52w_low_breakdown
 - Killed by: **costs**
-- mean R at 2x costs (10bps/side) = -0.174 (2125 trades)
+- mean R at 2x each symbol's own tier cost = -0.203 (2123 trades)
+
+## down_streak_reversal
+- Killed by: **costs**
+- mean R at 2x each symbol's own tier cost = -0.017 (18781 trades)
+
+## mean_reversion_extreme
+- Killed by: **costs**
+- mean R at 2x each symbol's own tier cost = -0.010 (6362 trades)
+
+## volume_confirmed_gap_down_continuation
+- Killed by: **costs**
+- mean R at 2x each symbol's own tier cost = -0.090 (1004 trades)
+
+## streak_and_extreme_reversal
+- Killed by: **costs**
+- mean R at 2x each symbol's own tier cost = -0.022 (4051 trades)
+
+## dip_in_uptrend_reversal
+- Killed by: **costs**
+- mean R at 2x each symbol's own tier cost = -0.031 (1839 trades)

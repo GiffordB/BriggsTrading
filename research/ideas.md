@@ -41,3 +41,21 @@
 - Stop: 4.0%, Target: 7.0%, max hold: 5d
 - Reason: A close more than 2.5 standard deviations below its own trailing 20-day average is a statistically rare dislocation from a name's recent range -- absent a separate triggering catalyst (no volume spike or large gap, which are their own distinct strategies), this kind of extreme has historically been followed by a partial reversion toward the mean over the next few sessions.
 - Losing side: Systematic and forced sellers (stop-loss cascades, index rebalancing flows unrelated to any company-specific news) who push price to a statistical extreme without a genuine repricing catalyst are the losing side when price reverts back toward its recent average.
+
+## volume_confirmed_gap_down_continuation (short)
+- Trigger: volume_confirmed_gap_down
+- Stop: 4.5%, Target: 7.0%, max hold: 5d
+- Reason: A 3%+ gap down accompanied by a same-day volume spike (3x the 20-day average) is a genuine, high-conviction information event, not noise or a thin-liquidity stop run -- unlike an unconfirmed gap (this desk's own gap_down_mean_reversion strategy), real participation behind the size of the move signals conviction that has historically continued rather than immediately reverted.
+- Losing side: Bargain hunters who buy any gap down on the assumption that all gaps overreact, without checking whether real volume confirms genuine information behind the move, are on the losing side when a volume-confirmed breakdown continues on conviction instead.
+
+## streak_and_extreme_reversal (long)
+- Trigger: streak_and_extreme
+- Stop: 4.0%, Target: 7.0%, max hold: 5d
+- Reason: When a name is both on a 3+ day consecutive down streak AND more than 2.5 standard deviations below its own trailing 20-day average on the same bar, two independently-measured oversold signals (a momentum-based count and a statistical deviation) agree at once -- a stronger, doubly-confirmed dislocation than either signal shows alone (both already tested on their own as down_streak_reversal and mean_reversion_extreme).
+- Losing side: Traders who avoid or short the name purely because it looks broken on both a momentum basis (the losing streak) and a statistical basis (the extreme deviation), without recognizing that this double confirmation has historically meant an even more exhausted seller base, are on the losing side of the bounce.
+
+## dip_in_uptrend_reversal (long)
+- Trigger: dip_in_uptrend
+- Stop: 4.0%, Target: 8.0%, max hold: 7d
+- Reason: A statistical-extreme dip (mean_reversion_extreme) that happens while the stock is still above its own prior 200-day average is a pullback inside an intact longer-term uptrend, not a name in a structural decline -- a regime filter on an existing trigger rather than another anomaly ANDed on top, betting that dips bought with the longer trend behind them revert more reliably than the same statistical dip bought indiscriminately.
+- Losing side: Traders who treat every statistical extreme the same regardless of the longer-term trend context, buying dips in names already in a structural downtrend just as readily as ones still in an uptrend, are on the losing side when the no-filter version's downtrend dips keep falling while this filtered version's don't.

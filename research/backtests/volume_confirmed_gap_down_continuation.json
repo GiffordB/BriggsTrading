@@ -1,0 +1,44 @@
+{
+  "strategy_name": "volume_confirmed_gap_down_continuation",
+  "passed_all": false,
+  "score": null,
+  "gates": [
+    {
+      "name": "reason",
+      "passed": true,
+      "detail": "reason=378 chars, losing_side=252 chars (need >= 60 each)"
+    },
+    {
+      "name": "costs",
+      "passed": false,
+      "detail": "mean R at 2x each symbol's own tier cost = -0.090 (1004 trades)"
+    },
+    {
+      "name": "out_of_sample",
+      "passed": false,
+      "detail": "train mean R=-0.022 (702 trades), test mean R=-0.078 (302 trades)"
+    },
+    {
+      "name": "robustness",
+      "passed": false,
+      "detail": "205 symbols; 0/25 parameter combos (0%) positive (need >= 80%); worst combo stop=0.027 target=0.098: mean R=-0.165"
+    },
+    {
+      "name": "luck_check",
+      "passed": false,
+      "detail": "worst 0.500% of 2000 bootstrap resamples (5% / 10 strategies ever tested): mean R=-0.116"
+    },
+    {
+      "name": "baseline",
+      "passed": false,
+      "detail": "strategy mean R=-0.039 vs random-entry mean R=-0.101 (1004 trades); universe buy-hold mean return=80.3% over the same window (informational, not R-comparable)"
+    },
+    {
+      "name": "sample_size",
+      "passed": true,
+      "detail": "1004 out-of-sample trades (need >= 50)"
+    }
+  ],
+  "num_trades": 1004,
+  "mean_r": -0.03910562926043444
+}

@@ -1,7 +1,7 @@
 {
   "strategy_name": "mean_reversion_extreme",
-  "passed_all": true,
-  "score": 7.0,
+  "passed_all": false,
+  "score": null,
   "gates": [
     {
       "name": "reason",
@@ -10,35 +10,35 @@
     },
     {
       "name": "costs",
-      "passed": true,
-      "detail": "mean R at 2x costs (10bps/side) = 0.020 (6352 trades)"
+      "passed": false,
+      "detail": "mean R at 2x each symbol's own tier cost = -0.010 (6362 trades)"
     },
     {
       "name": "out_of_sample",
       "passed": true,
-      "detail": "train mean R=0.040 (4435 trades), test mean R=0.054 (1901 trades)"
+      "detail": "train mean R=0.026 (4441 trades), test mean R=0.039 (1904 trades)"
     },
     {
       "name": "robustness",
       "passed": true,
-      "detail": "216 symbols; 25/25 parameter combos (100%) positive (need >= 80%); worst combo stop=0.032 target=0.042: mean R=0.059"
+      "detail": "216 symbols; 25/25 parameter combos (100%) positive (need >= 80%); worst combo stop=0.032 target=0.042: mean R=0.060"
     },
     {
       "name": "luck_check",
-      "passed": true,
-      "detail": "worst 0.714% of 1400 bootstrap resamples (5% / 7 strategies ever tested): mean R=0.013"
+      "passed": false,
+      "detail": "worst 0.500% of 2000 bootstrap resamples (5% / 10 strategies ever tested): mean R=-0.003"
     },
     {
       "name": "baseline",
       "passed": true,
-      "detail": "strategy mean R=0.044 vs random-entry mean R=0.018 (6336 trades); universe buy-hold mean return=82.4% over the same window (informational, not R-comparable)"
+      "detail": "strategy mean R=0.030 vs random-entry mean R=0.014 (6345 trades); universe buy-hold mean return=80.3% over the same window (informational, not R-comparable)"
     },
     {
       "name": "sample_size",
       "passed": true,
-      "detail": "6336 out-of-sample trades (need >= 50)"
+      "detail": "6345 out-of-sample trades (need >= 50)"
     }
   ],
-  "num_trades": 6336,
-  "mean_r": 0.044433957558733264
+  "num_trades": 6345,
+  "mean_r": 0.02979529189668791
 }
