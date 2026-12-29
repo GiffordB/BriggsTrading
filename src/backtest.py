@@ -11,11 +11,7 @@ import pandas as pd
 
 from .ideas import StrategyDef
 from .scout import bars_to_df, compute_signals
-
-# Alpaca charges no commission on US equities; this models spread + slippage
-# only. 5bps per side is a conservative-but-plausible estimate for the
-# liquid, large-cap universe this trades -- see playbook.md.
-DEFAULT_COST_PER_SIDE_PCT = 0.0005
+from .universe import cost_per_side_pct_for
 
 
 @dataclass(frozen=True)
@@ -126,14 +122,19 @@ def _simulate_one_symbol(
 def run_backtest(
     symbol_bars: dict[str, list[dict]],
     strategy: StrategyDef,
-    cost_per_side_pct: float = DEFAULT_COST_PER_SIDE_PCT,
+    cost_multiplier: float = 1.0,
     min_history_days: int = 260,
 ) -> list[Trade]:
+    """cost_multiplier scales each symbol's own tier-based cost assumption
+    (src/universe.py's cost_per_side_pct_for) -- the Costs gate's 2x stress
+    test passes 2.0 here, rather than overriding to one flat value, so the
+    stress test still respects each symbol's own liquidity tier."""
     all_trades: list[Trade] = []
     for symbol, bars in symbol_bars.items():
         if len(bars) < min_history_days:
             continue
         df = compute_signals(bars_to_df(bars))
+        cost_per_side_pct = cost_per_side_pct_for(symbol) * cost_multiplier
         all_trades.extend(_simulate_one_symbol(symbol, df, strategy, cost_per_side_pct))
     return all_trades
 
@@ -142,7 +143,7 @@ def run_random_entry_baseline(
     symbol_bars: dict[str, list[dict]],
     strategy: StrategyDef,
     n_signals: int,
-    cost_per_side_pct: float = DEFAULT_COST_PER_SIDE_PCT,
+    cost_multiplier: float = 1.0,
     seed: int = 42,
 ) -> list[Trade]:
     """Same stop/target/time-exit mechanics as the real strategy, but entries
@@ -181,5 +182,6 @@ def run_random_entry_baseline(
         marked = df.copy()
         marked["__always_true__"] = False
         marked.iloc[i, marked.columns.get_loc("__always_true__")] = True
+        cost_per_side_pct = cost_per_side_pct_for(symbol) * cost_multiplier
         trades.extend(_simulate_one_symbol(symbol, marked, fake_strategy, cost_per_side_pct))
     return trades

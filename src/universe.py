@@ -71,3 +71,21 @@ _MID_SMALL_CAP_TIER = {
 }
 
 UNIVERSE: list[str] = sorted(_LARGE_CAP_TIER | _MID_SMALL_CAP_TIER)
+
+# Per-side cost assumption (spread + slippage; Alpaca charges no commission
+# on US equities) by tier -- src/backtest.py's single flat 5bps applied to
+# every symbol alike until 2026-12-29, which is realistic for the large-cap
+# tier but almost certainly understated the mid/small-cap tier's real
+# spread. Not matched to any one paper's number (a Jan 2026 daily-return-
+# anomaly study cites 36-42bps breakeven costs, skewed by true microcaps
+# this universe doesn't hold), but deliberately well above the large-cap
+# assumption rather than treating a $5B name's spread like AAPL's.
+_LARGE_CAP_COST_PER_SIDE_PCT = 0.0005  # 5bps
+_MID_SMALL_CAP_COST_PER_SIDE_PCT = 0.0015  # 15bps
+
+
+def cost_per_side_pct_for(symbol: str) -> float:
+    """The backtester's per-side cost assumption for this symbol, by tier."""
+    if symbol in _MID_SMALL_CAP_TIER:
+        return _MID_SMALL_CAP_COST_PER_SIDE_PCT
+    return _LARGE_CAP_COST_PER_SIDE_PCT

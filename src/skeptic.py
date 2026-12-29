@@ -62,12 +62,12 @@ def _gate_costs(
 ) -> GateResult:
     if not base_trades:
         return GateResult("costs", False, "no trades at base cost")
-    stressed = run_backtest(symbol_bars, strategy, cost_per_side_pct=0.001)
+    stressed = run_backtest(symbol_bars, strategy, cost_multiplier=2.0)
     mean_r_stressed = _mean_r(stressed)
     ok = mean_r_stressed > 0
     return GateResult(
         "costs", ok,
-        f"mean R at 2x costs (10bps/side) = {mean_r_stressed:.3f} ({len(stressed)} trades)",
+        f"mean R at 2x each symbol's own tier cost = {mean_r_stressed:.3f} ({len(stressed)} trades)",
     )
 
 
