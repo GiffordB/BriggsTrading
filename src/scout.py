@@ -18,6 +18,8 @@ ANOMALY_COLUMNS = [
     "new_52w_low",
     "down_streak_3",
     "mean_reversion_extreme",
+    "volume_confirmed_gap_down",
+    "streak_and_extreme",
 ]
 
 
@@ -71,6 +73,13 @@ def compute_signals(df: pd.DataFrame) -> pd.DataFrame:
     out["std_20"] = out["close"].shift(1).rolling(20).std()
     out["z_score"] = (out["close"] - out["ma_20"]) / out["std_20"]
     out["mean_reversion_extreme"] = out["z_score"] < -2.5
+
+    # Compound/confirmation signals: two independent anomalies co-occurring
+    # on the same bar, as a structurally different lever from every single-
+    # trigger strategy above -- each component column is already no-
+    # lookahead by construction, so ANDing them stays no-lookahead too.
+    out["volume_confirmed_gap_down"] = out["gap_down"] & out["volume_spike"]
+    out["streak_and_extreme"] = out["down_streak_3"] & out["mean_reversion_extreme"]
 
     return out
 

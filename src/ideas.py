@@ -170,4 +170,50 @@ CANDIDATE_STRATEGIES: list[StrategyDef] = [
             "recent average."
         ),
     ),
+    StrategyDef(
+        name="volume_confirmed_gap_down_continuation",
+        anomaly_column="volume_confirmed_gap_down",
+        direction="short",
+        stop_pct=0.045,
+        target_pct=0.07,
+        max_holding_days=5,
+        reason=(
+            "A 3%+ gap down accompanied by a same-day volume spike (3x the "
+            "20-day average) is a genuine, high-conviction information event, "
+            "not noise or a thin-liquidity stop run -- unlike an unconfirmed "
+            "gap (this desk's own gap_down_mean_reversion strategy), real "
+            "participation behind the size of the move signals conviction "
+            "that has historically continued rather than immediately reverted."
+        ),
+        losing_side=(
+            "Bargain hunters who buy any gap down on the assumption that all "
+            "gaps overreact, without checking whether real volume confirms "
+            "genuine information behind the move, are on the losing side when "
+            "a volume-confirmed breakdown continues on conviction instead."
+        ),
+    ),
+    StrategyDef(
+        name="streak_and_extreme_reversal",
+        anomaly_column="streak_and_extreme",
+        direction="long",
+        stop_pct=0.04,
+        target_pct=0.07,
+        max_holding_days=5,
+        reason=(
+            "When a name is both on a 3+ day consecutive down streak AND "
+            "more than 2.5 standard deviations below its own trailing "
+            "20-day average on the same bar, two independently-measured "
+            "oversold signals (a momentum-based count and a statistical "
+            "deviation) agree at once -- a stronger, doubly-confirmed "
+            "dislocation than either signal shows alone (both already tested "
+            "on their own as down_streak_reversal and mean_reversion_extreme)."
+        ),
+        losing_side=(
+            "Traders who avoid or short the name purely because it looks "
+            "broken on both a momentum basis (the losing streak) and a "
+            "statistical basis (the extreme deviation), without recognizing "
+            "that this double confirmation has historically meant an even "
+            "more exhausted seller base, are on the losing side of the bounce."
+        ),
+    ),
 ]
