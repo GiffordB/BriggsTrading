@@ -31,7 +31,7 @@
     {
       "name": "baseline",
       "passed": true,
-      "detail": "strategy mean R=0.030 vs random-entry mean R=0.014 (6345 trades); universe buy-hold mean return=80.3% over the same window (informational, not R-comparable)"
+      "detail": "strategy mean R=0.030 vs random-entry mean R=-0.003 (6345 trades); universe buy-hold mean return=80.3% over the same window (informational, not R-comparable)"
     },
     {
       "name": "sample_size",
@@ -40,5 +40,5 @@
     }
   ],
   "num_trades": 6345,
-  "mean_r": 0.02979529189668791
+  "mean_r": 0.02981786185512486
 }

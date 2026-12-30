@@ -20,21 +20,6 @@
     "anomaly": "gap_down"
   },
   {
-    "symbol": "EL",
-    "date": "2026-12-29",
-    "anomaly": "down_streak_3"
-  },
-  {
-    "symbol": "FIVE",
-    "date": "2026-12-29",
-    "anomaly": "new_52w_low"
-  },
-  {
-    "symbol": "FIVE",
-    "date": "2026-12-29",
-    "anomaly": "down_streak_3"
-  },
-  {
     "symbol": "MMC",
     "date": "2026-01-13",
     "anomaly": "down_streak_3"
@@ -83,6 +68,11 @@
     "symbol": "TSLA",
     "date": "2026-12-29",
     "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "VZ",
+    "date": "2026-12-29",
+    "anomaly": "new_52w_high"
   },
   {
     "symbol": "WSM",

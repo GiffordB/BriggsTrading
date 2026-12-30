@@ -1,11 +1,8 @@
-# Scan -- 18 anomalies found tonight
+# Scan -- 16 anomalies found tonight
 - CHWY: down_streak_3 on 2026-12-29
 - CMA: volume_spike on 2026-01-30
 - CSCO: new_52w_high on 2026-12-29
 - CTRA: gap_down on 2026-05-06
-- EL: down_streak_3 on 2026-12-29
-- FIVE: new_52w_low on 2026-12-29
-- FIVE: down_streak_3 on 2026-12-29
 - MMC: down_streak_3 on 2026-01-13
 - MOS: down_streak_3 on 2026-12-29
 - MRO: volume_spike on 2024-11-21
@@ -16,4 +13,5 @@
 - RH: new_52w_low on 2026-12-29
 - TMO: new_52w_high on 2026-12-29
 - TSLA: down_streak_3 on 2026-12-29
+- VZ: new_52w_high on 2026-12-29
 - WSM: down_streak_3 on 2026-12-29
