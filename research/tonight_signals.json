@@ -1,67 +1,102 @@
 [
   {
     "symbol": "AAPL",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "ABNB",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
-    "symbol": "ADBE",
-    "date": "2026-12-30",
+    "symbol": "AEP",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
-    "symbol": "ALB",
-    "date": "2026-12-30",
+    "symbol": "AIG",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "AMAT",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "AMD",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "AME",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "AMT",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "AVGO",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "AXP",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "BA",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "BAC",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "BKNG",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "BLK",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
-    "symbol": "BSX",
-    "date": "2026-12-30",
+    "symbol": "BMY",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "BURL",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "C",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "CAT",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "CFG",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "CHWY",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
@@ -71,18 +106,13 @@
   },
   {
     "symbol": "COF",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "CROX",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
-  },
-  {
-    "symbol": "CSCO",
-    "date": "2026-12-30",
-    "anomaly": "new_52w_high"
   },
   {
     "symbol": "CTRA",
@@ -90,83 +120,168 @@
     "anomaly": "gap_down"
   },
   {
+    "symbol": "D",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
     "symbol": "DE",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "DECK",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
+    "anomaly": "new_52w_low"
+  },
+  {
+    "symbol": "DECK",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "DOV",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "DUK",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
-    "symbol": "EXEL",
-    "date": "2026-12-30",
+    "symbol": "ENPH",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "EQIX",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "ETN",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "EVR",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "EXC",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "EXR",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "FAST",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "FCX",
+    "date": "2026-12-31",
+    "anomaly": "volume_spike"
+  },
+  {
+    "symbol": "FDX",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "FHN",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "FIVE",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "new_52w_low"
   },
   {
     "symbol": "GE",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "GIS",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "GOOGL",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "GS",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "HD",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "INTC",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "INTU",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
-    "symbol": "ISRG",
-    "date": "2026-12-30",
+    "symbol": "ITW",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "JPM",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "KLAC",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "KO",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "LRCX",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "MAA",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "MCHP",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "MDT",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "META",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
@@ -175,13 +290,8 @@
     "anomaly": "down_streak_3"
   },
   {
-    "symbol": "MOS",
-    "date": "2026-12-30",
-    "anomaly": "down_streak_3"
-  },
-  {
-    "symbol": "MRK",
-    "date": "2026-12-30",
+    "symbol": "MPWR",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
@@ -191,167 +301,217 @@
   },
   {
     "symbol": "MS",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "MU",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "NBIX",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
-    "symbol": "NEM",
-    "date": "2026-12-30",
+    "symbol": "NKE",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
-    "symbol": "NFLX",
-    "date": "2026-12-30",
+    "symbol": "NVDA",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
-    "symbol": "OKTA",
-    "date": "2026-12-30",
-    "anomaly": "new_52w_high"
+    "symbol": "O",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "ON",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
   },
   {
     "symbol": "ORCL",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
-    "symbol": "PANW",
-    "date": "2026-12-30",
-    "anomaly": "new_52w_high"
-  },
-  {
     "symbol": "PFE",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "PG",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "PINS",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "PLD",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "PM",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "PNR",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "PSA",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "PYPL",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "QCOM",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "RH",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "new_52w_low"
   },
   {
     "symbol": "RH",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "RJF",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "SBUX",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "SCHW",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "SF",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "SNPS",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "SO",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "SRE",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
-    "symbol": "UBER",
-    "date": "2026-12-30",
+    "symbol": "SRPT",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "SWKS",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "SYK",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "TGT",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "TXN",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "UDR",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "USB",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "V",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "VRTX",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "WAB",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
+  },
+  {
+    "symbol": "WAL",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "WFC",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "WSM",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "XYL",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
     "symbol": "YETI",
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "anomaly": "new_52w_low"
   },
   {
-    "symbol": "ZION",
-    "date": "2026-12-30",
+    "symbol": "YETI",
+    "date": "2026-12-31",
     "anomaly": "down_streak_3"
   },
   {
-    "symbol": "ZS",
-    "date": "2026-12-30",
-    "anomaly": "new_52w_high"
+    "symbol": "ZION",
+    "date": "2026-12-31",
+    "anomaly": "down_streak_3"
   }
 ]
