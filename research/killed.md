@@ -2,7 +2,7 @@
 
 ## volume_spike_breakout_continuation
 - Killed by: **luck_check**
-- worst 0.500% of 2000 bootstrap resamples (5% / 10 strategies ever tested): mean R=-0.012
+- worst 0.500% of 2000 bootstrap resamples (5% / 10 strategies ever tested): mean R=-0.011
 
 ## gap_down_mean_reversion
 - Killed by: **costs**
